@@ -33,7 +33,7 @@ function render() {
   if (state.currentView === 'month') {
     renderMonthShell(container);
   } else {
-    renderDayPlaceholder(container);
+   renderDailyPage(container);
   }
 }
 
