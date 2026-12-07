@@ -77,6 +77,12 @@ function addMealIng(day) {
 function toggleMealIng(day, i) { state.meals[day].items[i].done = !state.meals[day].items[i].done; localStorage.setItem('hadarah_meals', JSON.stringify(state.meals)); render(); }
 function delMealIng(day, i) { state.meals[day].items.splice(i, 1); localStorage.setItem('hadarah_meals', JSON.stringify(state.meals)); render(); }
 
+const presetChores = {
+  daily: ['Make the bed', 'Wipe kitchen counters & sink', 'Load/unload dishwasher', '15-minute living room tidy', 'Sweep high-traffic floors', 'Take out kitchen trash'],
+  weekly: ['Wash & fold laundry', 'Change bed linens & towels', 'Vacuum & mop all floors', 'Clean bathrooms & mirrors', 'Wipe down appliances & fridge', 'Dust furniture & surfaces'],
+  monthly: ['Deep clean oven & microwave', 'Wash windows & baseboards', 'Declutter pantry & fridge', 'Sanitize trash cans', 'Rotate mattress & wash pillows', 'Organize closets & drawers']
+};
+
 function renderCleaningPage(container) {
   const zones = [
     { key: 'daily', title: '☀️ Daily Reset Rhythm' },
@@ -84,20 +90,26 @@ function renderCleaningPage(container) {
     { key: 'monthly', title: '✨ Monthly Deep-Clean Focus' }
   ];
   const cols = zones.map(z => {
+    const opts = presetChores[z.key].map(c => `<option value="${c}">${c}</option>`).join('');
     const rows = (state.cleaning[z.key] || []).map((t, i) => `
       <div class="todo-row ${t.done ? 'done' : ''}">
         <label style="cursor:pointer;font-size:0.86rem;">
-          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleClean('${z.key}',${i})" />
-          <span>${t.time ? `<strong style="color:var(--orange-warm);">[${t.time}]</strong> ` : ''}${t.text}</span>
+          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleClean('${z.key}',${i})" style="accent-color:var(--teal-deep);" />
+          <span>${t.time ? `<span class="pill-badge-orange" style="padding:2px 8px;font-size:0.72rem;">${t.time}</span> ` : ''}${t.text}</span>
         </label>
         <button class="del-btn" onclick="delClean('${z.key}',${i})">✕</button>
       </div>`).join('');
+
     return `
       <div class="w-card">
         <h3>${z.title}</h3>
         <div class="todo-input-row" style="flex-wrap:wrap;">
-          <input type="time" id="clTime_${z.key}" class="clean-input" title="Optional time block" />
-          <input type="text" id="clTxt_${z.key}" class="clean-input" style="flex:1;" placeholder="Add task..." onkeydown="if(event.key==='Enter') addClean('${z.key}')" />
+          <select id="clSel_${z.key}" style="flex:1;min-width:150px;">${opts}</select>
+          <button class="btn-gold" onclick="addPresetClean('${z.key}')">+ Add</button>
+        </div>
+        <div class="todo-input-row" style="flex-wrap:wrap;">
+          <input type="time" id="clTime_${z.key}" title="Optional time block" />
+          <input type="text" id="clTxt_${z.key}" style="flex:1;min-width:130px;" placeholder="Or type custom chore..." onkeydown="if(event.key==='Enter') addClean('${z.key}')" />
           <button class="btn-teal" onclick="addClean('${z.key}')">+</button>
         </div>
         <div>${rows}</div>
@@ -110,8 +122,16 @@ function renderCleaningPage(container) {
       <h2 class="month-title">Home &amp; Cleaning Rhythm</h2>
       <button class="btn-teal" onclick="toggleStickerDrawer()">+ Stickers</button>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;">${cols}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:16px;">${cols}</div>
   `);
+}
+
+function addPresetClean(k) {
+  const text = document.getElementById('clSel_' + k).value;
+  const time = document.getElementById('clTime_' + k).value;
+  if (!state.cleaning[k]) state.cleaning[k] = [];
+  state.cleaning[k].push({ text, time, done: false });
+  localStorage.setItem('hadarah_cleaning', JSON.stringify(state.cleaning)); render();
 }
 
 function addClean(k) {
