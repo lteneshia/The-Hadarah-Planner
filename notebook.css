@@ -141,13 +141,19 @@
   position: absolute;
   pointer-events: none;
   z-index: 6;
-  opacity: 0.92;
-  width: 195px;
+  opacity: 0.95;
+  width: 290px;
   mix-blend-mode: multiply;
 }
-.corner-floral-tl { top: -8px; left: -8px; }
-.corner-floral-br { bottom: -8px; right: -8px; transform: rotate(180deg); }
+.corner-floral-tl { top: -10px; left: -10px; }
+.corner-floral-br { bottom: -10px; right: -10px; transform: rotate(180deg); }
 .page-content-layer { position: relative; z-index: 5; }
+
+@media (max-width: 650px) {
+  .corner-floral-tl, .corner-floral-br {
+    width: 210px;
+  }
+}
 
 
 .binder-tabs {
