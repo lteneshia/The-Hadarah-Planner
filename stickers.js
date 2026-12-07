@@ -17,8 +17,12 @@ const svgStickers = [
 
 function getPageStickerKey() {
   if (state.currentView === 'day') return 'day-' + formatKey(state.selectedDate);
+  if (state.currentView === 'index') return 'page-index';
+  if (state.currentView === 'year') return 'page-year-' + state.viewDate.getFullYear();
+  if (state.currentView === 'template') return 'tpl-' + (state.activeTemplate || 'notes');
   return 'month-' + state.viewDate.getFullYear() + '-' + state.viewDate.getMonth() + '-' + state.monthTab;
 }
+
 
 function initStickerDrawer() {
   if (document.getElementById('stickerDrawer')) return;
