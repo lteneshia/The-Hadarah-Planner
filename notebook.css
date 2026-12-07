@@ -135,17 +135,20 @@
   text-align: center;
 }
 
+
 /* Florals & Binder Tabs */
 .corner-floral-tl, .corner-floral-br {
   position: absolute;
   pointer-events: none;
-  z-index: 1;
-  opacity: 0.85;
-  width: 160px;
+  z-index: 6;
+  opacity: 0.92;
+  width: 195px;
+  mix-blend-mode: multiply;
 }
 .corner-floral-tl { top: -8px; left: -8px; }
 .corner-floral-br { bottom: -8px; right: -8px; transform: rotate(180deg); }
 .page-content-layer { position: relative; z-index: 5; }
+
 
 .binder-tabs {
   display: flex;
