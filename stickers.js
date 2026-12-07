@@ -63,6 +63,7 @@ function toggleStickerDrawer() {
   document.getElementById('stickerDrawer').classList.toggle('open');
 }
 
+
 function addSvgSticker(idx) {
   const pk = getPageStickerKey();
   if (!state.stickers[pk]) state.stickers[pk] = [];
