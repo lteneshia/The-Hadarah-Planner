@@ -83,7 +83,7 @@ function renderBinderTabs() {
     html += `<button class="binder-tab ${isAct ? 'active' : ''}" onclick="jumpToMonth(${idx})">${m}</button>`;
   });
   html += `<button class="binder-tab tab-gold ${state.currentView === 'journal' ? 'active' : ''}" onclick="openView('journal','next')">JOURNAL</button>`;
-  html += `<button class="binder-tab tab-gold ${state.currentView === 'template' && state.activeTemplate === 'notes' ? 'active' : ''}" onclick="openTemplate('notes')">NOTES</button>`;
+  
   tabs.innerHTML = html;
 
 }
