@@ -68,7 +68,7 @@ const sectionDividers = {
     quote: '“Small, intentional steps every day build a life you love.”',
     links: [
       { label: '📅 Year at a Glance', action: "openView('year','next')" },
-      { label: '✨ Yearly Goals & Intentions', action: "openTemplate('goals')" },
+      { label:'✨ Monthly Goals & Intentions', action: "openTemplate('goals')" },
       { label: '🌿 Vision & Inspiration Board', action: "openTemplate('vision')" },
       { label: '💛 Gratitude & Daily Wins Log', action: "openTemplate('gratitude')" }
     ]
@@ -79,7 +79,7 @@ const sectionDividers = {
     title: 'Routines & Reflections',
     quote: '“Structure creates space for peace, clarity, and creativity.”',
     links: [
-      { label: '⏰ Ideal Daily Routine & Anchors', action: "openTemplate('rhythm')" },
+      { label: '⏰ Ideal Daily Routine & Anchors', action: openTodayRoutine() },
       { label: '🌸 Daily Mood & Reflections', action: "jumpMonthSub('reflections')" },
       { label: '✍️ Freeform Notes & Brain Dump', action: "openTemplate('notes')" }
     ]
@@ -155,29 +155,15 @@ function renderDividerPage(container) {
 
 function renderTemplatePage(container) {
   const key = state.activeTemplate || 'notes';
-  const cfg = templateConfigs[key] || templateConfigs.notes;
-  const saved = state.templates[key] || {};
-
-  const cardsHtml = cfg.sections.map((secTitle, idx) => `
-    <div class="w-card">
-      <h3>${secTitle}</h3>
-      <textarea class="lined-journal" style="min-height:150px;"
-        placeholder="Write here..."
-        oninput="saveTemplateField('${key}', ${idx}, this.value)">${saved[idx] || ''}</textarea>
-    </div>
-  `).join('');
-
-  decoratePage(container, `
-    <div class="month-header">
-      <button class="btn-outline" onclick="openView('index','prev')">&larr; Index</button>
-      <div style="text-align:center;">
-        <h2 class="month-title">${cfg.title}</h2>
-        <p style="color:var(--orange-warm);font-style:italic;font-size:0.85rem;">${cfg.sub}</p>
-      </div>
-      <button class="btn-teal" onclick="toggleStickerDrawer()">+ Stickers</button>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
-      ${cardsHtml}
-    </div>
-  `);
+  if (key === 'goals' && typeof renderMonthlyGoalsPage === 'function') return renderMonthlyGoalsPage(container);
+  if (key === 'vision' && typeof renderVisionBoardPage === 'function') return renderVisionBoardPage(container);
+  if (key === 'gratitude' && typeof renderGratitudePage === 'function') return renderGratitudePage(container);
+  if (key === 'rhythm' && typeof renderRhythmPage === 'function') return renderRhythmPage(container);
+  if (key === 'meals' && typeof renderMealsPage === 'function') return renderMealsPage(container);
+  if (key === 'cleaning' && typeof renderCleaningPage === 'function') return renderCleaningPage(container);
+  if (key === 'travel' && typeof renderTravelPage === 'function') return renderTravelPage(container);
+  if (key === 'events_gifts' && typeof renderBirthdaysPage === 'function') return renderBirthdaysPage(container);
+  if (key === 'selfcare' && typeof renderSelfCarePage === 'function') return renderSelfCarePage(container);
+  if (key === 'books' && typeof renderBookshelfPage === 'function') return renderBookshelfPage(container);
+  if (key === 'notes' && typeof renderNotesPage === 'function') return renderNotesPage(container);
 }
