@@ -6,7 +6,8 @@ function exportPlannerBackup() {
     'hadarah_templates', 'hadarah_custom_cover', 'hadarah_birthdays',
     'hadarah_travel', 'hadarah_meals', 'hadarah_cleaning',
     'hadarah_day_routines', 'hadarah_selfcare_slots', 'hadarah_bookshelf',
-    'hadarah_monthly_goals', 'hadarah_gratitude_log', 'hadarah_vision_items'
+    'hadarah_monthly_goals', 'hadarah_gratitude_log', 'hadarah_vision_items', 
+      'hadarah_journal_entries'
   ];
 
   const data = {};
