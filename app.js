@@ -33,7 +33,7 @@ function render() {
   if (state.currentView === 'month') {
     renderMonthShell(container);
   } else {
-   renderDailyPage(container);
+    renderDailyPage(container);
   }
 }
 
@@ -57,10 +57,11 @@ function renderMonthShell(container) {
   `;
 
   const content = document.getElementById('monthTabContent');
-   if (state.monthTab === 'calendar') renderCalendarGrid(content, year, month);
+  if (state.monthTab === 'calendar') renderCalendarGrid(content, year, month);
   else if (state.monthTab === 'reflections') renderReflectionsTab(content, year, month);
   else if (state.monthTab === 'habits') renderHabitsTab(content);
   else if (state.monthTab === 'lists') renderListsTab(content);
+}
 
 function renderCalendarGrid(target, year, month) {
   const firstDay = new Date(year, month, 1).getDay();
@@ -90,18 +91,6 @@ function renderCalendarGrid(target, year, month) {
   }
   html += `</div>`;
   target.innerHTML = html;
-}
-
-function renderDayPlaceholder(container) {
-  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-  container.innerHTML = `
-    <div class="month-header">
-      <button class="btn-outline" onclick="changeDay(-1)">&larr; Prev Day</button>
-      <h2 class="month-title">${state.selectedDate.toLocaleDateString('en-US', options)}</h2>
-      <button class="btn-outline" onclick="changeDay(1)">Next Day &rarr;</button>
-    </div>
-    <p style="color:var(--text-muted);margin-top:12px;">Daily hourly schedule, smart event banners, and lined reflections coming in Phase 2!</p>
-  `;
 }
 
 function changeMonth(delta) {
@@ -135,5 +124,3 @@ document.getElementById('todayBtn').onclick = () => {
 
 document.getElementById('viewMonthBtn').onclick = () => { state.currentView = 'month'; render(); };
 document.getElementById('viewDayBtn').onclick = () => { state.currentView = 'day'; render(); };
-
-render();
