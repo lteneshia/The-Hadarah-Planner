@@ -29,6 +29,8 @@ const floralCornerSvg = `
 </svg>`;
 
 let turnDirection = 'next';
+let shouldTurn = false;
+
 let isFirstLoad = true;
 
 function formatKey(date) {
@@ -113,16 +115,17 @@ function render() {
 
   if (typeof renderPlacedStickers === 'function') renderPlacedStickers();
 
-  if (oldSnapshot) {
-    const leaf = document.createElement('div');
-    leaf.className = 'turning-leaf ' + (turnDirection === 'prev' ? 'leaf-flip-prev' : 'leaf-flip-next');
-    leaf.innerHTML = oldSnapshot;
-    container.appendChild(leaf);
-    setTimeout(() => leaf.remove(), 820);
-  }
+ if (oldSnapshot && shouldTurn) {
+  const leaf = document.createElement('div');
+  leaf.className = 'turning-leaf ' + (turnDirection === 'prev' ? 'leaf-flip-prev' : 'leaf-flip-next');
+  leaf.innerHTML = oldSnapshot;
+  container.appendChild(leaf);
+  setTimeout(() => leaf.remove(), 820);
+}
+isFirstLoad = false;
+shouldTurn = false;
+turnDirection = 'next';
 
-  isFirstLoad = false;
-  turnDirection = 'next';
 }
 
 function renderCoverPage(container) {
@@ -179,16 +182,16 @@ function saveCoverName() {
   if (typeof renderPlacedStickers === 'function') renderPlacedStickers();
 }
 
-function openView(v, dir = 'next') { turnDirection = dir; state.currentView = v; render(); }
-function changeYear(d) { turnDirection = d < 0 ? 'prev' : 'next'; state.viewDate = new Date(state.viewDate.getFullYear() + d, 0, 1); render(); }
-function changeMonth(d) { turnDirection = d < 0 ? 'prev' : 'next'; state.viewDate = new Date(state.viewDate.getFullYear(), state.viewDate.getMonth() + d, 1); render(); }
-function changeWeek(d) { turnDirection = d < 0 ? 'prev' : 'next'; state.selectedDate = new Date(state.selectedDate.getFullYear(), state.selectedDate.getMonth(), state.selectedDate.getDate() + d); state.viewDate = new Date(state.selectedDate.getFullYear(), state.selectedDate.getMonth(), 1); render(); }
-function changeDay(d) { turnDirection = d < 0 ? 'prev' : 'next'; state.selectedDate = new Date(state.selectedDate.getFullYear(), state.selectedDate.getMonth(), state.selectedDate.getDate() + d); state.viewDate = new Date(state.selectedDate.getFullYear(), state.selectedDate.getMonth(), 1); render(); }
-function jumpToMonth(m) { turnDirection = m < state.viewDate.getMonth() ? 'prev' : 'next'; state.viewDate = new Date(state.viewDate.getFullYear(), m, 1); state.currentView = 'month'; state.monthTab = 'calendar'; render(); }
-function jumpMonthSub(tab) { turnDirection = 'next'; state.currentView = 'month'; state.monthTab = tab; render(); }
+function openView(v, dir = 'next') { shouldTurn = true; turnDirection = dir; state.currentView = v; render(); }
+function changeYear(d) { shouldTurn = true; turnDirection = d < 0 ? 'prev' : 'next'; state.viewDate = new Date(state.viewDate.getFullYear() + d, 0, 1); render(); }
+function changeMonth(d) { shouldTurn = true; turnDirection = d < 0 ? 'prev' : 'next'; state.viewDate = new Date(state.viewDate.getFullYear(), state.viewDate.getMonth() + d, 1); render(); }
+function changeWeek(d) { shouldTurn = true; turnDirection = d < 0 ? 'prev' : 'next'; state.selectedDate = new Date(state.selectedDate.getFullYear(), state.selectedDate.getMonth(), state.selectedDate.getDate() + d); state.viewDate = new Date(state.selectedDate.getFullYear(), state.selectedDate.getMonth(), 1); render(); }
+function changeDay(d) { shouldTurn = true; turnDirection = d < 0 ? 'prev' : 'next'; state.selectedDate = new Date(state.selectedDate.getFullYear(), state.selectedDate.getMonth(), state.selectedDate.getDate() + d); state.viewDate = new Date(state.selectedDate.getFullYear(), state.selectedDate.getMonth(), 1); render(); }
+function jumpToMonth(m) { shouldTurn = true; turnDirection = m < state.viewDate.getMonth() ? 'prev' : 'next'; state.viewDate = new Date(state.viewDate.getFullYear(), m, 1); state.currentView = 'month'; state.monthTab = 'calendar'; render(); }
+function jumpMonthSub(tab) { shouldTurn = true; turnDirection = 'next'; state.currentView = 'month'; state.monthTab = tab; render(); }
 function setMonthTab(tab) { state.monthTab = tab; render(); }
-function openDay(y, m, d) { turnDirection = 'next'; state.selectedDate = new Date(y, m, d); state.viewDate = new Date(y, m, 1); state.currentView = 'day'; render(); }
+function openDay(y, m, d) { shouldTurn = true; turnDirection = 'next'; state.selectedDate = new Date(y, m, d); state.viewDate = new Date(y, m, 1); state.currentView = 'day'; render(); }
 
-document.getElementById('todayBtn').onclick = () => { turnDirection = 'next'; state.today = new Date(); state.viewDate = new Date(); state.selectedDate = new Date(); state.currentView = 'day'; render(); };
+document.getElementById('todayBtn').onclick = () => { shouldTurn = true; turnDirection = 'next'; state.today = new Date(); state.viewDate = new Date(); state.selectedDate = new Date(); state.currentView = 'day'; render(); };
 document.getElementById('viewMonthBtn').onclick = () => openView('month', 'next');
 document.getElementById('viewDayBtn').onclick = () => openView('day', 'next');
