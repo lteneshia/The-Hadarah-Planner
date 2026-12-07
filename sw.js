@@ -15,6 +15,8 @@ const ASSETS = [
   './notebook.css'
   './pages.js'
 './assets/floral-tl.png'
+'./journal.js'
+'./assets/journal-sheet.png'
 ];
 
 self.addEventListener('install', (e) => {
