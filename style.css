@@ -1,27 +1,24 @@
 :root {
-  --cream-bg: #faf6f0;
-  --paper-card: #fffdf9;
-  --teal-deep: #265960;
-  --teal-soft: #5c9197;
-  --orange-warm: #c97343;
+  --parchment-outer: #efe5d5;
+  --cream-bg: #faf5ec;
+  --paper-card: #fffdf8;
+  --teal-deep: #1f5c63;
+  --teal-soft: #588b91;
+  --orange-warm: #c96e3d;
   --gold-accent: #c59b48;
-  --gold-light: rgba(197, 155, 72, 0.28);
-  --text-dark: #2f383b;
-  --text-muted: #6e777a;
+  --gold-light: rgba(197, 155, 72, 0.32);
+  --text-dark: #333b3d;
+  --text-muted: #737a78;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
 body {
-  background-color: var(--cream-bg);
+  background-color: var(--parchment-outer);
   background-image:
-    radial-gradient(circle at top left, rgba(92, 145, 151, 0.1), transparent 45%),
-    radial-gradient(circle at bottom right, rgba(201, 115, 67, 0.09), transparent 45%);
+    radial-gradient(circle at 12% 10%, rgba(88, 139, 145, 0.16), transparent 42%),
+    radial-gradient(circle at 88% 88%, rgba(201, 110, 61, 0.14), transparent 45%),
+    linear-gradient(180deg, #f3eadb 0%, #e9decb 100%);
   color: var(--text-dark);
   font-family: Georgia, Garamond, serif;
   min-height: 100vh;
@@ -31,114 +28,62 @@ body {
 .app-header {
   max-width: 1140px;
   margin: 0 auto 16px;
-  padding: 14px 20px;
-  background: var(--paper-card);
-  border: 1px solid var(--gold-light);
-  border-radius: 20px;
-  box-shadow: 0 6px 20px rgba(38, 89, 96, 0.06);
+  padding: 12px 22px;
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid var(--gold-accent);
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(31, 92, 99, 0.08);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
-.brand h1 {
-  color: var(--teal-deep);
-  font-size: 1.55rem;
-  font-weight: normal;
-  letter-spacing: 0.6px;
-}
-
-.tagline {
-  color: var(--orange-warm);
-  font-style: italic;
-  font-size: 0.86rem;
-  margin-top: 2px;
-}
-
-.nav-controls {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
+.brand h1 { color: var(--teal-deep); font-size: 1.45rem; font-weight: normal; letter-spacing: 0.6px; }
+.tagline { color: var(--orange-warm); font-style: italic; font-size: 0.82rem; }
+.nav-controls { display: flex; gap: 6px; flex-wrap: wrap; }
 
 button {
   cursor: pointer;
-  border-radius: 20px;
-  padding: 8px 14px;
-  min-height: 38px;
+  border-radius: 999px;
+  padding: 7px 15px;
+  min-height: 36px;
   font-family: Georgia, Garamond, serif;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   transition: all 0.2s ease;
 }
 
-.btn-gold { background: var(--gold-accent); color: #fff; border: none; }
-.btn-teal { background: var(--teal-deep); color: #fff; border: none; }
+.btn-gold { background: linear-gradient(135deg, #cfa552, #b88b36); color: #fff; border: none; }
+.btn-teal { background: linear-gradient(135deg, #24676f, #1a4d53); color: #fff; border: none; }
+.btn-outline { background: var(--paper-card); color: var(--teal-deep); border: 1px solid var(--gold-accent); }
+.btn-outline.active { background: var(--teal-deep); color: #fffdf8; font-weight: bold; }
 
-.btn-outline {
-  background: transparent;
-  color: var(--teal-deep);
-  border: 1px solid var(--teal-soft);
+/* Soft Pill Inputs & Heirloom Cards */
+input, select {
+  border-radius: 999px !important;
+  border: 1px solid var(--gold-light) !important;
+  background: var(--cream-bg) !important;
+  padding: 7px 14px !important;
+  font-family: Georgia, Garamond, serif;
 }
 
-.btn-outline.active {
-  background: rgba(92, 145, 151, 0.16);
-  font-weight: bold;
-  border-color: var(--teal-deep);
-}
-
-.planner-canvas {
-  max-width: 1140px;
-  margin: 0 auto;
-  background: var(--paper-card);
+.w-card, .daily-card {
+  background: rgba(255, 253, 248, 0.95);
   border: 1px solid var(--gold-light);
   border-radius: 22px;
-  padding: 24px;
-  min-height: 74vh;
-  box-shadow: 0 8px 28px rgba(47, 56, 59, 0.05);
-  position: relative;
-}
-
-/* Cover Page Styling */
-.cover-spread {
-  min-height: 62vh;
-  border: 1.5px solid var(--gold-accent);
-  border-radius: 18px;
-  background: linear-gradient(160deg, #fffdf9 0%, #f8f1e5 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 32px 20px;
-  position: relative;
-}
-
-.cover-plate {
-  border: 1px solid var(--gold-accent);
-  background: rgba(255, 253, 249, 0.9);
-  padding: 28px 36px;
-  border-radius: 16px;
-  box-shadow: 0 6px 20px rgba(197, 155, 72, 0.12);
-  max-width: 440px;
-  width: 100%;
+  padding: 18px;
+  box-shadow: 0 4px 16px rgba(197, 155, 72, 0.07);
 }
 
 @media (max-width: 650px) {
-  body { padding: 10px 10px 82px; }
-  .app-header { padding: 12px 14px; justify-content: center; text-align: center; }
+  body { padding: 10px 10px 84px; }
+  .app-header { border-radius: 24px; justify-content: center; text-align: center; }
   .nav-controls {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--paper-card);
-    border-top: 1px solid var(--gold-accent);
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--paper-card); border-top: 1px solid var(--gold-accent);
     padding: 8px 8px max(8px, env(safe-area-inset-bottom));
-    justify-content: space-around;
-    z-index: 150;
-    box-shadow: 0 -4px 16px rgba(38, 89, 96, 0.08);
+    justify-content: space-around; z-index: 150;
   }
-  .nav-controls button { padding: 6px 10px; font-size: 0.8rem; }
+  .nav-controls button { padding: 6px 10px; font-size: 0.78rem; }
 }
