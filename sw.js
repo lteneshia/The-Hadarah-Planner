@@ -17,6 +17,7 @@ const ASSETS = [
 './assets/floral-tl.png'
 './journal.js'
 './assets/journal-sheet.png'
+'./assets/calendar-frame.png'
 ];
 
 self.addEventListener('install', (e) => {
