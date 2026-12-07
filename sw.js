@@ -12,6 +12,7 @@ const ASSETS = [
   './wellness.js',
   './stickers.js',
   './backup.js'
+  './pages.js'
 ];
 
 self.addEventListener('install', (e) => {
