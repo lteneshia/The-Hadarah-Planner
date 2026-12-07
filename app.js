@@ -82,8 +82,10 @@ function renderBinderTabs() {
     const isAct = (state.currentView === 'month' || state.currentView === 'week' || state.currentView === 'day') && activeMonth === idx;
     html += `<button class="binder-tab ${isAct ? 'active' : ''}" onclick="jumpToMonth(${idx})">${m}</button>`;
   });
+  html += `<button class="binder-tab tab-gold ${state.currentView === 'journal' ? 'active' : ''}" onclick="openView('journal','next')">JOURNAL</button>`;
   html += `<button class="binder-tab tab-gold ${state.currentView === 'template' && state.activeTemplate === 'notes' ? 'active' : ''}" onclick="openTemplate('notes')">NOTES</button>`;
   tabs.innerHTML = html;
+
 }
 
 function decoratePage(container, innerHtml, showFlorals = true) {
@@ -109,6 +111,7 @@ function render() {
   else if (state.currentView === 'index') renderIndexPage(container);
   else if (state.currentView === 'year') renderYearPage(container);
   else if (state.currentView === 'divider' && typeof renderDividerPage === 'function') renderDividerPage(container);  
+  else if (state.currentView === 'journal' && typeof renderJournalPage === 'function') renderJournalPage(container);
   else if (state.currentView === 'template') renderTemplatePage(container);
   else if (state.currentView === 'week') renderWeekPage(container);
   else if (state.currentView === 'month') renderMonthShell(container);
