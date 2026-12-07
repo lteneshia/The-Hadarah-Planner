@@ -3,31 +3,40 @@ function renderIndexPage(container) {
   decoratePage(container, `
     <div style="text-align:center;margin-bottom:20px;">
       <h2 style="color:var(--teal-deep);font-size:1.85rem;font-weight:normal;letter-spacing:3px;">MASTER INDEX</h2>
-      <p style="color:var(--orange-warm);font-style:italic;font-size:0.9rem;">Select any section or month tab to step into your pages</p>
+      <p style="color:var(--orange-warm);font-style:italic;font-size:0.9rem;">Tap a section banner for its cardstock divider, or jump straight to a page</p>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
       <div class="w-card">
-        <h3>Yearly &amp; Vision</h3>
+        <h3 style="cursor:pointer;" onclick="openDivider('yearly')">I. Yearly Vision &amp; Goals &rarr;</h3>
         <div class="todo-row"><a href="#" onclick="openView('year','next');return false;" style="color:var(--teal-deep);text-decoration:none;">📅 ${year} Year at a Glance</a></div>
         <div class="todo-row"><a href="#" onclick="openTemplate('goals');return false;" style="color:var(--teal-deep);text-decoration:none;">✨ Yearly Goals &amp; Intentions</a></div>
-        <div class="todo-row"><a href="#" onclick="openTemplate('vision');return false;" style="color:var(--teal-deep);text-decoration:none;">🌿 Vision &amp; Prayer Board</a></div>
+        <div class="todo-row"><a href="#" onclick="openTemplate('vision');return false;" style="color:var(--teal-deep);text-decoration:none;">🌿 Vision &amp; Inspiration Board</a></div>
+        <div class="todo-row"><a href="#" onclick="openTemplate('gratitude');return false;" style="color:var(--teal-deep);text-decoration:none;">💛 Gratitude &amp; Daily Wins Log</a></div>
       </div>
       <div class="w-card">
-        <h3>Home &amp; Organization</h3>
+        <h3 style="cursor:pointer;" onclick="openDivider('rhythms')">II. Routines &amp; Reflections &rarr;</h3>
+        <div class="todo-row"><a href="#" onclick="openTemplate('rhythm');return false;" style="color:var(--teal-deep);text-decoration:none;">⏰ Ideal Daily Routine &amp; Anchors</a></div>
+        <div class="todo-row"><a href="#" onclick="jumpMonthSub('reflections');return false;" style="color:var(--teal-deep);text-decoration:none;">🌸 Daily Mood &amp; Reflections</a></div>
+        <div class="todo-row"><a href="#" onclick="openTemplate('notes');return false;" style="color:var(--teal-deep);text-decoration:none;">✍️ Freeform Notes &amp; Brain Dump</a></div>
+      </div>
+      <div class="w-card">
+        <h3 style="cursor:pointer;" onclick="openDivider('home')">III. Home, Events &amp; Travel &rarr;</h3>
         <div class="todo-row"><a href="#" onclick="openTemplate('meals');return false;" style="color:var(--teal-deep);text-decoration:none;">🥗 Weekly Meal Planner</a></div>
         <div class="todo-row"><a href="#" onclick="openTemplate('cleaning');return false;" style="color:var(--teal-deep);text-decoration:none;">🏡 Home &amp; Cleaning Rhythm</a></div>
-        <div class="todo-row"><a href="#" onclick="openTemplate('books');return false;" style="color:var(--teal-deep);text-decoration:none;">📚 Reading &amp; Media Tracker</a></div>
+        <div class="todo-row"><a href="#" onclick="openTemplate('travel');return false;" style="color:var(--teal-deep);text-decoration:none;">✈️ Travel &amp; Getaway Planner</a></div>
+        <div class="todo-row"><a href="#" onclick="openTemplate('events_gifts');return false;" style="color:var(--teal-deep);text-decoration:none;">🎁 Birthdays, Gifts &amp; Event Prep</a></div>
       </div>
       <div class="w-card">
-        <h3>Wellness &amp; Purpose</h3>
+        <h3 style="cursor:pointer;" onclick="openDivider('wellness')">IV. Wellness &amp; Budget &rarr;</h3>
         <div class="todo-row"><a href="#" onclick="jumpMonthSub('habits');return false;" style="color:var(--teal-deep);text-decoration:none;">💧 Habit Tracker &amp; Reward Jar</a></div>
-        <div class="todo-row"><a href="#" onclick="jumpMonthSub('reflections');return false;" style="color:var(--teal-deep);text-decoration:none;">🌸 Daily Mood &amp; Reflections</a></div>
         <div class="todo-row"><a href="#" onclick="openTemplate('selfcare');return false;" style="color:var(--teal-deep);text-decoration:none;">🛁 Sleep &amp; Self-Care Rituals</a></div>
-        <div class="todo-row"><a href="#" onclick="jumpMonthSub('lists');return false;" style="color:var(--teal-deep);text-decoration:none;">💛 Budget &amp; Shopping Lists</a></div>
+        <div class="todo-row"><a href="#" onclick="openTemplate('books');return false;" style="color:var(--teal-deep);text-decoration:none;">📚 Reading &amp; Media Tracker</a></div>
+        <div class="todo-row"><a href="#" onclick="jumpMonthSub('lists');return false;" style="color:var(--teal-deep);text-decoration:none;">💰 Budget &amp; Shopping Lists</a></div>
       </div>
     </div>
   `);
 }
+
 
 function renderYearPage(container) {
   const year = state.viewDate.getFullYear();
