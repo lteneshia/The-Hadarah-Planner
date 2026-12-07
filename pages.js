@@ -111,28 +111,32 @@ function saveMonthNotes(mk, val) {
   localStorage.setItem('hadarah_month_notes', JSON.stringify(state.monthNotes));
 }
 
+
 function renderMonthShell(container) {
   const year = state.viewDate.getFullYear();
   const month = state.viewDate.getMonth();
   decoratePage(container, `
-    <div class="gold-banner-frame">
-      <button class="btn-outline" onclick="changeMonth(-1)">&larr; Prev</button>
-      <h2 class="month-title">${months[month]} ${year}</h2>
-      <button class="btn-outline" onclick="changeMonth(1)">Next &rarr;</button>
+    <div class="calendar-sheet-frame">
+      <div class="gold-banner-frame">
+        <button class="btn-outline" onclick="changeMonth(-1)">&larr; Prev</button>
+        <h2 class="month-title">${months[month]} ${year}</h2>
+        <button class="btn-outline" onclick="changeMonth(1)">Next &rarr;</button>
+      </div>
+      <div class="sub-tabs" style="justify-content:center;">
+        <button class="tab-btn ${state.monthTab === 'calendar' ? 'active' : ''}" onclick="setMonthTab('calendar')">Calendar</button>
+        <button class="tab-btn ${state.monthTab === 'habits' ? 'active' : ''}" onclick="setMonthTab('habits')">Habit Tracker</button>
+        <button class="tab-btn ${state.monthTab === 'lists' ? 'active' : ''}" onclick="setMonthTab('lists')">Lists &amp; Budget</button>
+      </div>
+      <div id="monthTabContent"></div>
     </div>
-    <div class="sub-tabs" style="justify-content:center;">
-      <button class="tab-btn ${state.monthTab === 'calendar' ? 'active' : ''}" onclick="setMonthTab('calendar')">Calendar</button>
-      <button class="tab-btn ${state.monthTab === 'habits' ? 'active' : ''}" onclick="setMonthTab('habits')">Habit Tracker</button>
-      <button class="tab-btn ${state.monthTab === 'lists' ? 'active' : ''}" onclick="setMonthTab('lists')">Lists &amp; Budget</button>
-    </div>
-    <div id="monthTabContent"></div>
-  `);
+  `, false);
 
   const content = document.getElementById('monthTabContent');
   if (state.monthTab === 'calendar') renderCalendarGrid(content, year, month);
   else if (state.monthTab === 'habits') renderHabitsTab(content);
   else if (state.monthTab === 'lists') renderListsTab(content);
 }
+
 
 function renderCalendarGrid(target, year, month) {
   const firstDay = new Date(year, month, 1).getDay();
