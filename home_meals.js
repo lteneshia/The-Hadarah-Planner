@@ -6,10 +6,12 @@ function addTravelItin() {
   const title = document.getElementById('trTitle').value.trim();
   const date = document.getElementById('trDate').value;
   const time = document.getElementById('trTime').value;
+  const loc = document.getElementById('trLoc').value.trim();
   if (!title || !date) return;
-  state.travel.itinerary.push({ title, date, time });
-  saveTravel(); routeDateToCal(date, time, title, '✈️'); render();
+  state.travel.itinerary.push({ title, date, time, loc });
+  saveTravel(); routeDateToCal(date, time, title, '✈️', loc); render();
 }
+
 function addPackItem() {
   const text = document.getElementById('packIn').value.trim();
   if (!text) return;
