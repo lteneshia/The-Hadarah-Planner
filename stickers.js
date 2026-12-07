@@ -17,6 +17,8 @@ const svgStickers = [
 
 function getPageStickerKey() {
   if (state.currentView === 'cover') return 'page-cover';
+    if (state.currentView === 'journal') return 'journal-' + formatKey(state.selectedDate);
+  if (state.currentView === 'divider') return 'div-' + (state.activeDivider || 'yearly');
   if (state.currentView === 'day') return 'day-' + formatKey(state.selectedDate);
   if (state.currentView === 'week') {
     const start = new Date(state.selectedDate);
@@ -49,7 +51,8 @@ function initStickerDrawer() {
       <button class="btn-outline" onclick="toggleStickerDrawer()">Close</button>
     </div>
     <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">Tap a sticker to place it on this page. Tap any placed sticker to resize, rotate, lock, or delete it.</p>
-    <div class="sticker-grid">${svgThumbs}${imgThumbs}</div>
+       <button class="btn-outline" style="width:100%;margin-bottom:10px;font-size:0.8rem;" onclick="clearPageStickers()">🧹 Clear Stickers on This Page</button>
+ <div class="sticker-grid">${svgThumbs}${imgThumbs}</div>
   `;
   document.body.appendChild(drawer);
 }
@@ -152,3 +155,11 @@ function delSticker(i) {
 
 const stickerBtn = document.getElementById('stickerDrawerBtn');
 if (stickerBtn) stickerBtn.onclick = toggleStickerDrawer;
+
+function clearPageStickers() {
+  const pk = getPageStickerKey();
+  delete state.stickers[pk];
+  saveStickers();
+  renderPlacedStickers();
+}
+
