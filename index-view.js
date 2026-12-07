@@ -121,3 +121,34 @@ function openView(v) { state.currentView = v; render(); }
 function changeYear(delta) { state.viewDate = new Date(state.viewDate.getFullYear() + delta, 0, 1); render(); }
 function jumpToMonth(m) { state.viewDate = new Date(state.viewDate.getFullYear(), m, 1); state.currentView = 'month'; state.monthTab = 'calendar'; render(); }
 function jumpMonthSub(tab) { state.currentView = 'month'; state.monthTab = tab; render(); }
+
+let turnDirection = 'next';
+
+function triggerPageTurn(dir) {
+  turnDirection = dir || 'next';
+  const canvas = document.getElementById('appContainer');
+  if (!canvas) return;
+  canvas.classList.remove('page-turn-next', 'page-turn-prev');
+  void canvas.offsetWidth;
+  canvas.classList.add(turnDirection === 'prev' ? 'page-turn-prev' : 'page-turn-next');
+}
+
+const origChangeMonth = changeMonth;
+changeMonth = function (d) { turnDirection = d < 0 ? 'prev' : 'next'; origChangeMonth(d); };
+
+const origChangeDay = changeDay;
+changeDay = function (d) { turnDirection = d < 0 ? 'prev' : 'next'; origChangeDay(d); };
+
+const origChangeYear = changeYear;
+changeYear = function (d) { turnDirection = d < 0 ? 'prev' : 'next'; origChangeYear(d); };
+
+const baseRenderWithTurn = render;
+render = function () {
+  baseRenderWithTurn();
+  const canvas = document.getElementById('appContainer');
+  if (canvas && !canvas.querySelector('.corner-floral-tl')) {
+    canvas.insertAdjacentHTML('afterbegin', `<div class="corner-floral-tl">${floralCornerSvg}</div><div class="corner-floral-br">${floralCornerSvg}</div>`);
+  }
+  triggerPageTurn(turnDirection);
+  turnDirection = 'next';
+};
