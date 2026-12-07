@@ -20,14 +20,18 @@ function searchPlaces(query) {
   if (query.trim().length < 3) return;
   locTimer = setTimeout(async () => {
     try {
-      const url = 'https://openstreetmap.org' + encodeURIComponent(query);
-      const res = await fetch(url);
-      const places = await res.json();
+      const api = 'https://komoot.io' + encodeURIComponent(query);
+      const res = await fetch(api);
+      const data = await res.json();
       const list = document.getElementById('locSuggestions');
-      if (!list) return;
-      list.innerHTML = places.map(p => `<option value="${p.display_name.replace(/"/g, '&quot;')}"></option>`).join('');
+      if (!list || !data.features) return;
+      list.innerHTML = data.features.map(f => {
+        const p = f.properties;
+        const label = [p.name, p.street, p.city, p.state].filter(Boolean).join(', ');
+        return `<option value="${label.replace(/"/g, '&quot;')}"></option>`;
+      }).join('');
     } catch (e) {}
-  }, 400);
+  }, 350);
 }
 
 function renderDailyPage(container) {
@@ -38,8 +42,8 @@ function renderDailyPage(container) {
 
   const eventsHtml = dayEvents.length
     ? dayEvents.map((ev, i) => {
-        const mapUrl = 'https://google.com' + encodeURIComponent(ev.location || '');
-        const mapLink = ev.location ? `<a class="map-link" href="${mapUrl}" target="_blank">📍 Map</a>` : '';
+        const mapsBase = 'https://google.com';
+        const mapLink = ev.location ? `<a class="map-link" href="${mapsBase + encodeURIComponent(ev.location)}" target="_blank">📍 Map</a>` : '';
         const travel = ev.travel ? ` • ⏱️ ${ev.travel} travel` : '';
         return `
           <div class="banner-item ${ev.color || ''}">
