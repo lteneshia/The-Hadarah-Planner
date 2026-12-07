@@ -18,6 +18,8 @@ const ASSETS = [
 './journal.js'
 './assets/journal-sheet.png'
 './assets/calendar-frame.png'
+'./sheet_slicer.js'
+'./assets/stickers/sheet-1.png'
 ];
 
 self.addEventListener('install', (e) => {
