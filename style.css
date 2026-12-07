@@ -1,12 +1,12 @@
 :root {
   --cream-bg: #faf6f0;
   --paper-card: #fffdf9;
-  --teal-deep: #1d5b63;
-  --teal-soft: #4e8b92;
-  --orange-warm: #c96b3b;
+  --teal-deep: #265960;
+  --teal-soft: #5c9197;
+  --orange-warm: #c97343;
   --gold-accent: #c59b48;
-  --gold-light: rgba(197, 155, 72, 0.25);
-  --text-dark: #2c3539;
+  --gold-light: rgba(197, 155, 72, 0.28);
+  --text-dark: #2f383b;
   --text-muted: #6e777a;
 }
 
@@ -14,26 +14,28 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   background-color: var(--cream-bg);
-  background-image: radial-gradient(circle at top left, rgba(78, 139, 146, 0.08), transparent 40%),
-                    radial-gradient(circle at bottom right, rgba(201, 107, 59, 0.08), transparent 40%);
+  background-image:
+    radial-gradient(circle at top left, rgba(92, 145, 151, 0.1), transparent 45%),
+    radial-gradient(circle at bottom right, rgba(201, 115, 67, 0.09), transparent 45%);
   color: var(--text-dark);
-  font-family: Georgia, serif;
+  font-family: Georgia, Garamond, serif;
   min-height: 100vh;
-  padding: 16px;
+  padding: max(14px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
 }
 
 .app-header {
-  max-width: 1100px;
-  margin: 0 auto 20px;
-  padding: 18px 24px;
+  max-width: 1140px;
+  margin: 0 auto 16px;
+  padding: 14px 20px;
   background: var(--paper-card);
   border: 1px solid var(--gold-light);
-  border-radius: 18px;
-  box-shadow: 0 6px 20px rgba(29, 91, 99, 0.06);
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(38, 89, 96, 0.06);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -43,44 +45,36 @@ body {
 
 .brand h1 {
   color: var(--teal-deep);
-  font-size: 1.7rem;
+  font-size: 1.55rem;
   font-weight: normal;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
 }
 
 .tagline {
   color: var(--orange-warm);
   font-style: italic;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   margin-top: 2px;
 }
 
 .nav-controls {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 button {
   cursor: pointer;
   border-radius: 20px;
-  padding: 8px 16px;
-  font-family: Georgia, serif;
-  font-size: 0.9rem;
+  padding: 8px 14px;
+  min-height: 38px;
+  font-family: Georgia, Garamond, serif;
+  font-size: 0.88rem;
   transition: all 0.2s ease;
 }
 
-.btn-gold {
-  background: var(--gold-accent);
-  color: #fff;
-  border: none;
-}
-
-.btn-teal {
-  background: var(--teal-deep);
-  color: #fff;
-  border: none;
-}
+.btn-gold { background: var(--gold-accent); color: #fff; border: none; }
+.btn-teal { background: var(--teal-deep); color: #fff; border: none; }
 
 .btn-outline {
   background: transparent;
@@ -88,24 +82,63 @@ button {
   border: 1px solid var(--teal-soft);
 }
 
-.btn-outline.active, button:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
-}
-
 .btn-outline.active {
-  background: rgba(78, 139, 146, 0.14);
+  background: rgba(92, 145, 151, 0.16);
   font-weight: bold;
+  border-color: var(--teal-deep);
 }
 
 .planner-canvas {
-  max-width: 1100px;
+  max-width: 1140px;
   margin: 0 auto;
   background: var(--paper-card);
   border: 1px solid var(--gold-light);
-  border-radius: 20px;
+  border-radius: 22px;
   padding: 24px;
-  min-height: 72vh;
-  box-shadow: 0 8px 28px rgba(44, 53, 57, 0.05);
+  min-height: 74vh;
+  box-shadow: 0 8px 28px rgba(47, 56, 59, 0.05);
   position: relative;
+}
+
+/* Cover Page Styling */
+.cover-spread {
+  min-height: 62vh;
+  border: 1.5px solid var(--gold-accent);
+  border-radius: 18px;
+  background: linear-gradient(160deg, #fffdf9 0%, #f8f1e5 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 20px;
+  position: relative;
+}
+
+.cover-plate {
+  border: 1px solid var(--gold-accent);
+  background: rgba(255, 253, 249, 0.9);
+  padding: 28px 36px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(197, 155, 72, 0.12);
+  max-width: 440px;
+  width: 100%;
+}
+
+@media (max-width: 650px) {
+  body { padding: 10px 10px 82px; }
+  .app-header { padding: 12px 14px; justify-content: center; text-align: center; }
+  .nav-controls {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--paper-card);
+    border-top: 1px solid var(--gold-accent);
+    padding: 8px 8px max(8px, env(safe-area-inset-bottom));
+    justify-content: space-around;
+    z-index: 150;
+    box-shadow: 0 -4px 16px rgba(38, 89, 96, 0.08);
+  }
+  .nav-controls button { padding: 6px 10px; font-size: 0.8rem; }
 }
