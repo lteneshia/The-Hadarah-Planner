@@ -1,161 +1,77 @@
 state.reflections = JSON.parse(localStorage.getItem('hadarah_reflections') || '{}');
-state.habits = JSON.parse(localStorage.getItem('hadarah_habits') || '["💧 Drink 64oz Water","🙏 Prayer & Quiet Time","📖 Reading (15 mins)","✍️ Daily Journaling"]');
+state.habits = JSON.parse(localStorage.getItem('hadarah_habits') || '["💧 Water Tracker (8 Glasses)","🙏 Prayer & Quiet Time","📖 Reading Log","✍️ Daily Journaling"]');
 state.habitLogs = JSON.parse(localStorage.getItem('hadarah_habit_logs') || '{}');
+state.habitDetails = JSON.parse(localStorage.getItem('hadarah_habit_details') || '{}');
 state.shopping = JSON.parse(localStorage.getItem('hadarah_shopping') || '[]');
 state.budget = JSON.parse(localStorage.getItem('hadarah_budget') || '[]');
 
 const presetHabits = [
-  '💧 Drink 64oz Water', '🙏 Prayer & Quiet Time', '📖 Reading (15 mins)',
-  '✍️ Daily Journaling', '🌿 Mindful Movement / Walk', '😴 7+ Hours Restful Sleep',
-  '🥗 Nourishing Meals', '💛 Daily Gratitude'
+  '💧 Water Tracker (8 Glasses)', '🙏 Prayer & Quiet Time', '📖 Reading Log',
+  '✍️ Daily Journaling', '🌿 Mindful Movement', '😴 Restful Sleep', '💛 Daily Gratitude'
 ];
+
+function saveHabitState() {
+  localStorage.setItem('hadarah_habits', JSON.stringify(state.habits));
+  localStorage.setItem('hadarah_habit_logs', JSON.stringify(state.habitLogs));
+  localStorage.setItem('hadarah_habit_details', JSON.stringify(state.habitDetails));
+}
 
 function getStreak(habit) {
   let streak = 0;
   const d = new Date(state.today);
-  while (true) {
-    const k = formatKey(d);
-    if ((state.habitLogs[k] || []).includes(habit)) {
-      streak++;
-      d.setDate(d.getDate() - 1);
-    } else {
-      break;
-    }
+  while ((state.habitLogs[formatKey(d)] || []).includes(habit)) {
+    streak++;
+    d.setDate(d.getDate() - 1);
   }
   return streak;
 }
 
-function renderReflectionsTab(target, year, month) {
+function renderReflectionsTab(target) {
   const key = formatKey(state.selectedDate);
   const entry = state.reflections[key] || { mood: '🌿 Peaceful', text: '' };
   const moods = ['🌿 Peaceful', '💛 Grateful', '✨ Energized', '😴 Tired', '🌧️ Overwhelmed', '🌸 Joyful'];
   const moodBtns = moods.map(m =>
-    `<button class="mood-chip ${entry.mood === m ? 'selected' : ''}" onclick="setMood('${key}', '${m}')">${m}</button>`
+    `<button class="mood-chip ${entry.mood === m ? 'selected' : ''}" onclick="setMood('${key}','${m}')">${m}</button>`
   ).join('');
 
   target.innerHTML = `
     <div class="w-card">
-      <h3>Daily Reflection — ${state.selectedDate.toDateString()}</h3>
-      <div style="margin-bottom:10px;">
-        <label style="font-size:0.85rem;color:var(--text-muted);">Jump to Date: </label>
-        <input type="date" value="${key}" onchange="jumpRefDate(this.value)" style="padding:5px 10px;border-radius:10px;border:1px solid var(--gold-light);" />
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h3 style="border:none;margin:0;padding:0;">Daily Reflection — ${state.selectedDate.toDateString()}</h3>
+        <input type="date" value="${key}" onchange="jumpRefDate(this.value)" class="clean-input" />
       </div>
       <div class="mood-bar">${moodBtns}</div>
-      <textarea class="lined-journal" placeholder="Pour your heart, prayers, and reflections onto today's page..." oninput="saveReflectionText('${key}', this.value)">${entry.text}</textarea>
-    </div>
-  `;
+      <textarea class="lined-journal" placeholder="Pour your heart, thoughts, and reflections onto today's page..." oninput="saveReflectionText('${key}',this.value)">${entry.text}</textarea>
+    </div>`;
 }
 
-function renderHabitsTab(target) {
-  const todayKey = formatKey(state.today);
-  const doneToday = state.habitLogs[todayKey] || [];
-  const totalGems = Object.values(state.habitLogs).reduce((sum, arr) => sum + arr.length, 0);
-  const gems = ['🌸', '✨', '🌿', '💛', '🌼'].map((g, idx) => g);
-  const jarHtml = Array.from({ length: Math.min(totalGems, 35) }, (_, i) =>
-    `<span class="jar-gem">${gems[i % gems.length]}</span>`
-  ).join('');
+function renderHabitWidget(h, todayKey) {
+  const det = (state.habitDetails[todayKey] && state.habitDetails[todayKey][h]) || {};
+  const safeH = h.replace(/'/g, "\\'");
 
-  const options = presetHabits.map(h => `<option value="${h}">${h}</option>`).join('');
-  const listHtml = state.habits.map((h, i) => {
-    const checked = doneToday.includes(h);
-    const streak = getStreak(h);
-    return `
-      <div class="habit-row">
-        <label style="cursor:pointer;flex:1;">
-          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleHabit('${todayKey}', '${h.replace(/'/g, "\\'")}')" />
-          <span>${h}</span>
-        </label>
-        <span class="streak-pill">🔥 ${streak}d</span>
-        <button class="del-btn" onclick="removeHabit(${i})">✕</button>
-      </div>`;
-  }).join('');
-
-  target.innerHTML = `
-    <div class="wellness-grid">
-      <div class="w-card">
-        <h3>Daily Wellness Habits (${todayKey})</h3>
-        <div class="todo-input-row">
-          <select id="presetHabitSel" style="flex:1;padding:8px;border-radius:10px;border:1px solid var(--gold-light);">${options}</select>
-          <button class="btn-teal" onclick="addPresetHabit()">+ Add</button>
-        </div>
-        <div class="todo-input-row">
-          <input type="text" id="customHabitIn" placeholder="Or type your own habit..." />
-          <button class="btn-gold" onclick="addCustomHabit()">Add</button>
-        </div>
-        <div>${listHtml}</div>
-      </div>
-      <div class="w-card jar-box">
-        <h3>Wellness Reward Jar</h3>
-        <p style="font-size:0.85rem;color:var(--text-muted);">Every completed habit adds a bloom to your jar!</p>
-        <div class="jar-vessel">${jarHtml}</div>
-        <strong style="color:var(--teal-deep);">${totalGems} Blooms Collected</strong>
-      </div>
-    </div>
-  `;
+  if (h.includes('Water')) {
+    const count = det.glasses || 0;
+    const drops = Array.from({ length: 8 }, (_, idx) =>
+      `<button class="water-drop ${idx < count ? 'filled' : ''}" onclick="setWater('${todayKey}','${safeH}',${idx + 1})">${idx < count ? '💧' : '○'}</button>`
+    ).join('');
+    return `<div class="habit-widget-box"><div class="water-row">${drops}</div><span class="mini-note">${count}/8 glasses</span></div>`;
+  }
+  if (h.includes('Prayer') || h.includes('Quiet')) {
+    return `<div class="habit-widget-box" style="display:flex;gap:6px;flex-wrap:wrap;">
+      <input type="time" value="${det.time || '06:30'}" onchange="setHabitMeta('${todayKey}','${safeH}','time',this.value)" class="clean-input" />
+      <input type="text" value="${(det.note || '').replace(/"/g, '&quot;')}" placeholder="Focus or notes..." onchange="setHabitMeta('${todayKey}','${safeH}','note',this.value)" class="clean-input" style="flex:1;" />
+      <button class="btn-outline" style="padding:4px 10px;min-height:30px;font-size:0.78rem;" onclick="syncHabitToCal('${todayKey}','${safeH}')">+ Calendar</button>
+    </div>`;
+  }
+  if (h.includes('Reading')) {
+    return `<div class="habit-widget-box" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+      <input type="text" value="${(det.title || '').replace(/"/g, '&quot;')}" placeholder="Book title..." onchange="setHabitMeta('${todayKey}','${safeH}','title',this.value)" class="clean-input" />
+      <input type="text" value="${(det.author || '').replace(/"/g, '&quot;')}" placeholder="Author..." onchange="setHabitMeta('${todayKey}','${safeH}','author',this.value)" class="clean-input" />
+      <input type="text" value="${(det.pages || '').replace(/"/g, '&quot;')}" placeholder="Pages read..." onchange="setHabitMeta('${todayKey}','${safeH}','pages',this.value)" class="clean-input" />
+      <input type="text" value="${(det.note || '').replace(/"/g, '&quot;')}" placeholder="Takeaway..." onchange="setHabitMeta('${todayKey}','${safeH}','note',this.value)" class="clean-input" />
+    </div>`;
+  }
+  return `<div class="habit-widget-box">
+    <input type="text" value="${(det.note || '').replace(/"/g, '&quot;')}" placeholder="Optional note or progress..." onchange="setHabitMeta('${todayKey}','${safeH}','note',this.value)" class="clean-input" style="width:100%;" />
+  </div>`;
 }
-
-function renderListsTab(target) {
-  const shopHtml = state.shopping.map((item, i) => `
-    <div class="todo-row ${item.done ? 'done' : ''}">
-      <label style="cursor:pointer;">
-        <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleShop(${i})" />
-        <span>${item.text}</span>
-      </label>
-      <button class="del-btn" onclick="delShop(${i})">✕</button>
-    </div>`).join('');
-
-  let balance = 0;
-  const budHtml = state.budget.map((b, i) => {
-    const amt = parseFloat(b.amount) || 0;
-    balance += b.type === 'income' ? amt : -amt;
-    const sign = b.type === 'income' ? '+' : '-';
-    return `
-      <div class="todo-row">
-        <span>${b.label}</span>
-        <strong style="color:${b.type === 'income' ? 'var(--teal-deep)' : 'var(--orange-warm)'};">${sign}$${amt.toFixed(2)}
-          <button class="del-btn" onclick="delBudget(${i})">✕</button>
-        </strong>
-      </div>`;
-  }).join('');
-
-  target.innerHTML = `
-    <div class="wellness-grid">
-      <div class="w-card">
-        <h3>Shopping &amp; Errands List</h3>
-        <div class="todo-input-row">
-          <input type="text" id="shopIn" placeholder="Add item..." onkeydown="if(event.key==='Enter') addShop()" />
-          <button class="btn-teal" onclick="addShop()">Add</button>
-        </div>
-        <div>${shopHtml}</div>
-      </div>
-      <div class="w-card">
-        <h3>Monthly Budget (Balance: $${balance.toFixed(2)})</h3>
-        <div class="todo-input-row">
-          <select id="budType" style="padding:8px;border-radius:10px;border:1px solid var(--gold-light);">
-            <option value="expense">Expense (-)</option>
-            <option value="income">Income (+)</option>
-          </select>
-          <input type="text" id="budLabel" placeholder="Description" />
-          <input type="number" id="budAmt" placeholder="$0" style="max-width:85px;" />
-          <button class="btn-gold" onclick="addBudget()">+</button>
-        </div>
-        <div>${budHtml}</div>
-      </div>
-    </div>
-  `;
-}
-
-function jumpRefDate(val) { if (val) { state.selectedDate = new Date(val + 'T12:00:00'); render(); } }
-function setMood(k, m) { if (!state.reflections[k]) state.reflections[k] = { text: '' }; state.reflections[k].mood = m; localStorage.setItem('hadarah_reflections', JSON.stringify(state.reflections)); render(); }
-function saveReflectionText(k, txt) { if (!state.reflections[k]) state.reflections[k] = { mood: '🌿 Peaceful' }; state.reflections[k].text = txt; localStorage.setItem('hadarah_reflections', JSON.stringify(state.reflections)); }
-function addPresetHabit() { const v = document.getElementById('presetHabitSel').value; if (!state.habits.includes(v)) { state.habits.push(v); localStorage.setItem('hadarah_habits', JSON.stringify(state.habits)); render(); } }
-function addCustomHabit() { const v = document.getElementById('customHabitIn').value.trim(); if (v && !state.habits.includes(v)) { state.habits.push(v); localStorage.setItem('hadarah_habits', JSON.stringify(state.habits)); render(); } }
-function removeHabit(i) { state.habits.splice(i, 1); localStorage.setItem('hadarah_habits', JSON.stringify(state.habits)); render(); }
-function toggleHabit(k, h) { if (!state.habitLogs[k]) state.habitLogs[k] = []; const idx = state.habitLogs[k].indexOf(h); if (idx > -1) state.habitLogs[k].splice(idx, 1); else state.habitLogs[k].push(h); localStorage.setItem('hadarah_habit_logs', JSON.stringify(state.habitLogs)); render(); }
-function addShop() { const v = document.getElementById('shopIn').value.trim(); if (v) { state.shopping.push({ text: v, done: false }); localStorage.setItem('hadarah_shopping', JSON.stringify(state.shopping)); render(); } }
-function toggleShop(i) { state.shopping[i].done = !state.shopping[i].done; localStorage.setItem('hadarah_shopping', JSON.stringify(state.shopping)); render(); }
-function delShop(i) { state.shopping.splice(i, 1); localStorage.setItem('hadarah_shopping', JSON.stringify(state.shopping)); render(); }
-function addBudget() { const label = document.getElementById('budLabel').value.trim(); const amount = document.getElementById('budAmt').value; const type = document.getElementById('budType').value; if (label && amount) { state.budget.push({ label, amount, type }); localStorage.setItem('hadarah_budget', JSON.stringify(state.budget)); render(); } }
-function delBudget(i) { state.budget.splice(i, 1); localStorage.setItem('hadarah_budget', JSON.stringify(state.budget)); render(); }
-render();
-
