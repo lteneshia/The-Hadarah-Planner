@@ -82,7 +82,7 @@
 .sticker-tools {
   display: none;
   position: absolute;
-  top: -32px;
+  top: -34px;
   left: 50%;
   transform: translateX(-50%);
   background: var(--teal-deep);
@@ -90,15 +90,12 @@
   padding: 3px 8px;
   gap: 6px;
   white-space: nowrap;
+  z-index: 60;
 }
 
 .placed-sticker:hover .sticker-tools,
 .placed-sticker.active .sticker-tools {
   display: flex;
-}
-
-.placed-sticker.locked .sticker-tools {
-  display: none !important;
 }
 
 .st-btn {
@@ -107,4 +104,5 @@
   color: #fff;
   font-size: 0.78rem;
   padding: 2px 4px;
+  min-height: 26px;
 }
