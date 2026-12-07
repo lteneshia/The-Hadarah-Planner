@@ -57,9 +57,10 @@ function renderMonthShell(container) {
   `;
 
   const content = document.getElementById('monthTabContent');
-  if (state.monthTab === 'calendar') renderCalendarGrid(content, year, month);
-  else content.innerHTML = `<p style="padding:20px;color:var(--text-muted);">Loading ${state.monthTab} for ${months[month]} ${year}...</p>`;
-}
+   if (state.monthTab === 'calendar') renderCalendarGrid(content, year, month);
+  else if (state.monthTab === 'reflections') renderReflectionsTab(content, year, month);
+  else if (state.monthTab === 'habits') renderHabitsTab(content);
+  else if (state.monthTab === 'lists') renderListsTab(content);
 
 function renderCalendarGrid(target, year, month) {
   const firstDay = new Date(year, month, 1).getDay();
