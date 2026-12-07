@@ -12,6 +12,7 @@ const ASSETS = [
   './wellness.js',
   './stickers.js',
   './backup.js'
+  './notebook.css'
   './pages.js'
 ];
 
