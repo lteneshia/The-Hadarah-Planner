@@ -2,47 +2,51 @@ function renderHabitsTab(target) {
   const todayKey = formatKey(state.today);
   const doneToday = state.habitLogs[todayKey] || [];
   const totalGems = Object.values(state.habitLogs).reduce((sum, arr) => sum + arr.length, 0);
-  const gems = ['🌸', '✨', '🌿', '💛', '🌼'];
-  const jarHtml = Array.from({ length: Math.min(totalGems, 32) }, (_, i) => `<span class="jar-gem">${gems[i % gems.length]}</span>`).join('');
+  const pct = state.habits.length ? Math.round((doneToday.length / state.habits.length) * 100) : 0;
 
   const options = presetHabits.map(h => `<option value="${h}">${h}</option>`).join('');
   const listHtml = state.habits.map((h, i) => {
     const checked = doneToday.includes(h);
     const safeH = h.replace(/'/g, "\\'");
     return `
-      <div class="habit-card-item">
-        <div class="habit-row" style="border:none;padding:0;">
-          <label style="cursor:pointer;flex:1;font-weight:bold;color:var(--teal-deep);">
-            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleHabit('${todayKey}','${safeH}')" />
+      <div class="habit-pill-card ${checked ? 'is-done' : ''}">
+        <div class="habit-pill-top">
+          <label class="habit-pill-label">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleHabit('${todayKey}','${safeH}')" style="accent-color:var(--teal-deep);" />
             <span>${h}</span>
           </label>
-          <span class="streak-pill">🔥 ${getStreak(h)}d</span>
-          <button class="del-btn" onclick="removeHabit(${i})">✕</button>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="pill-badge-orange">🔥 ${getStreak(h)}d</span>
+            <button class="del-btn" onclick="removeHabit(${i})">✕</button>
+          </div>
         </div>
         ${renderHabitWidget(h, todayKey)}
       </div>`;
   }).join('');
 
   target.innerHTML = `
-    <div class="wellness-grid">
-      <div class="w-card">
-        <h3>Daily Wellness &amp; Trackers (${todayKey})</h3>
-        <div class="todo-input-row">
-          <select id="presetHabitSel" class="clean-input" style="flex:1;">${options}</select>
-          <button class="btn-teal" onclick="addPresetHabit()">+ Add</button>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="bloom-summary-pill">
+        <div>
+          <span class="pill-badge-teal">TODAY'S RHYTHM &bull; ${pct}%</span>
+          <p class="mini-note" style="margin-top:4px;">${doneToday.length} of ${state.habits.length} completed today</p>
         </div>
-        <div class="todo-input-row">
-          <input type="text" id="customHabitIn" class="clean-input" placeholder="Or create custom tracker..." />
-          <button class="btn-gold" onclick="addCustomHabit()">Add</button>
+        <div class="bloom-tally">
+          <span class="pill-badge-gold">🌸 ${totalGems} Total Blooms</span>
+          <div class="bloom-bar-track"><div class="bloom-bar-fill" style="width:${pct}%;"></div></div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:10px;">${listHtml}</div>
       </div>
-      <div class="w-card jar-box" style="align-self:start;">
-        <h3>Wellness Reward Jar</h3>
-        <p class="mini-note">Every completed habit adds a bloom to your keepsake jar.</p>
-        <div class="jar-vessel">${jarHtml}</div>
-        <strong style="color:var(--teal-deep);">${totalGems} Blooms Collected</strong>
+
+      <div class="w-card" style="padding:14px 18px;">
+        <div class="todo-input-row" style="flex-wrap:wrap;margin-bottom:0;">
+          <select id="presetHabitSel" style="flex:1;min-width:170px;">${options}</select>
+          <button class="btn-teal" onclick="addPresetHabit()">+ Preset</button>
+          <input type="text" id="customHabitIn" placeholder="Or custom habit..." style="flex:1;min-width:160px;" />
+          <button class="btn-gold" onclick="addCustomHabit()">+ Custom</button>
+        </div>
       </div>
+
+      <div class="habits-pill-grid">${listHtml}</div>
     </div>`;
 }
 
@@ -54,28 +58,29 @@ function renderListsTab(target) {
     const realIdx = state.budget.indexOf(b);
     const amt = parseFloat(b.amount) || 0;
     balance += b.type === 'income' ? amt : -amt;
-    return `<div class="todo-row"><span>${b.label}</span><strong style="color:${b.type === 'income' ? 'var(--teal-deep)' : 'var(--orange-warm)'};">${b.type === 'income' ? '+' : '-'}$${amt.toFixed(2)} <button class="del-btn" onclick="delBudget(${realIdx})">✕</button></strong></div>`;
+    const pillClass = b.type === 'income' ? 'pill-badge-teal' : 'pill-badge-orange';
+    return `<div class="todo-row"><span>${b.label}</span><span class="${pillClass}">${b.type === 'income' ? '+' : '-'}$${amt.toFixed(2)} <button class="del-btn" onclick="delBudget(${realIdx})">✕</button></span></div>`;
   }).join('');
 
   const shopHtml = state.shopping.map((item, i) => `
     <div class="todo-row ${item.done ? 'done' : ''}">
-      <label style="cursor:pointer;"><input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleShop(${i})" /> <span>${item.text}</span></label>
+      <label style="cursor:pointer;"><input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleShop(${i})" style="accent-color:var(--teal-deep);" /> <span>${item.text}</span></label>
       <button class="del-btn" onclick="delShop(${i})">✕</button>
     </div>`).join('');
 
   target.innerHTML = `
     <div class="wellness-grid">
       <div class="w-card">
-        <h3>Shopping &amp; Errands List</h3>
-        <div class="todo-input-row"><input type="text" id="shopIn" class="clean-input" placeholder="Add item..." onkeydown="if(event.key==='Enter') addShop()" /><button class="btn-teal" onclick="addShop()">Add</button></div>
+        <h3>Shopping &amp; Errands</h3>
+        <div class="todo-input-row"><input type="text" id="shopIn" placeholder="Add item..." onkeydown="if(event.key==='Enter') addShop()" /><button class="btn-teal" onclick="addShop()">Add</button></div>
         <div>${shopHtml}</div>
       </div>
       <div class="w-card">
-        <h3>${months[state.viewDate.getMonth()]} Budget (Balance: $${balance.toFixed(2)})</h3>
+        <h3>${months[state.viewDate.getMonth()]} Budget &bull; <span class="pill-badge-gold">$${balance.toFixed(2)}</span></h3>
         <div class="todo-input-row" style="flex-wrap:wrap;">
-          <select id="budType" class="clean-input"><option value="expense">Expense (-)</option><option value="income">Income (+)</option></select>
-          <input type="text" id="budLabel" class="clean-input" placeholder="Description" style="flex:1;" />
-          <input type="number" id="budAmt" class="clean-input" placeholder="$0" style="max-width:85px;" />
+          <select id="budType"><option value="expense">Expense (-)</option><option value="income">Income (+)</option></select>
+          <input type="text" id="budLabel" placeholder="Description" style="flex:1;" />
+          <input type="number" id="budAmt" placeholder="$0" style="max-width:85px;" />
           <button class="btn-gold" onclick="addBudget('${mk}')">+</button>
         </div>
         <div>${budHtml}</div>
