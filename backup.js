@@ -43,16 +43,17 @@ function initBackupFooter() {
   if (document.getElementById('backupFooter')) return;
   const footer = document.createElement('footer');
   footer.id = 'backupFooter';
-  footer.style.cssText = 'max-width:1100px;margin:16px auto;text-align:center;font-size:0.85rem;color:var(--text-muted);display:flex;justify-content:center;gap:10px;flex-wrap:wrap;';
+  footer.style.cssText = 'max-width:1100px;margin:18px auto;text-align:center;font-size:0.85rem;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;';
   footer.innerHTML = `
     <button class="btn-outline" onclick="exportPlannerBackup()">💾 Save Backup</button>
-    <label class="btn-outline" style="cursor:pointer;display:inline-block;">
+    <label class="btn-outline" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 16px;min-height:36px;border:1px solid var(--gold-accent);background:var(--paper-card);color:var(--teal-deep);">
       📂 Restore Backup
       <input type="file" accept=".json" onchange="importPlannerBackup(event)" style="display:none;" />
     </label>
   `;
   document.body.appendChild(footer);
 }
+
 
 initBackupFooter();
 
