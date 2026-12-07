@@ -52,11 +52,6 @@ const templateConfigs = {
     title: 'Reading & Media Tracker',
     sub: 'Books, podcasts, audiobooks, and shows inspiring you.',
     sections: ['📖 Currently Reading', '📚 Up Next on the Shelf', '🎬 Favorite Takeaways & Quotes']
-  },
-  notes: {
-    title: 'Freeform Notebook & Brain Dump',
-    sub: 'A quiet space for brain dumps, lists, and everyday thoughts.',
-    sections: ['✍️ Quick Notes & Ideas', '📌 Things to Remember']
   }
 };
 
@@ -81,7 +76,8 @@ const sectionDividers = {
     links: [
       { label: '⏰ Ideal Daily Routine & Anchors', action: openTodayRoutine() },
       { label: '🌸 Daily Mood & Reflections', action: "jumpMonthSub('reflections')" },
-      { label: '✍️ Freeform Notes & Brain Dump', action: "openTemplate('notes')" }
+     { label: '🌸 Personal Journal & Prompts', action: "openView('journal','next')" }
+
     ]
   },
   home: {
@@ -165,5 +161,5 @@ function renderTemplatePage(container) {
   if (key === 'events_gifts' && typeof renderBirthdaysPage === 'function') return renderBirthdaysPage(container);
   if (key === 'selfcare' && typeof renderSelfCarePage === 'function') return renderSelfCarePage(container);
   if (key === 'books' && typeof renderBookshelfPage === 'function') return renderBookshelfPage(container);
-  if (key === 'notes' && typeof renderNotesPage === 'function') return renderNotesPage(container);
+
 }
