@@ -14,6 +14,7 @@ const ASSETS = [
   './backup.js'
   './notebook.css'
   './pages.js'
+'./assets/floral-tl.png'
 ];
 
 self.addEventListener('install', (e) => {
