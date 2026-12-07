@@ -103,16 +103,23 @@ function renderWeekPage(container) {
   `);
 }
 
+state.monthNotes = JSON.parse(localStorage.getItem('hadarah_month_notes') || '{}');
+
+function saveMonthNotes(mk, val) {
+  state.monthNotes[mk] = val;
+  localStorage.setItem('hadarah_month_notes', JSON.stringify(state.monthNotes));
+}
+
 function renderMonthShell(container) {
   const year = state.viewDate.getFullYear();
   const month = state.viewDate.getMonth();
   decoratePage(container, `
-    <div class="month-header">
+    <div class="gold-banner-frame">
       <button class="btn-outline" onclick="changeMonth(-1)">&larr; Prev</button>
       <h2 class="month-title">${months[month]} ${year}</h2>
       <button class="btn-outline" onclick="changeMonth(1)">Next &rarr;</button>
     </div>
-    <div class="sub-tabs">
+    <div class="sub-tabs" style="justify-content:center;">
       <button class="tab-btn ${state.monthTab === 'calendar' ? 'active' : ''}" onclick="setMonthTab('calendar')">Calendar</button>
       <button class="tab-btn ${state.monthTab === 'reflections' ? 'active' : ''}" onclick="setMonthTab('reflections')">Daily Reflections</button>
       <button class="tab-btn ${state.monthTab === 'habits' ? 'active' : ''}" onclick="setMonthTab('habits')">Habit Tracker</button>
@@ -131,13 +138,28 @@ function renderMonthShell(container) {
 function renderCalendarGrid(target, year, month) {
   const firstDay = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  let html = `<div class="calendar-grid">` + ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(w => `<div class="weekday-label">${w}</div>`).join('');
-  for (let i = 0; i < firstDay; i++) html += `<div class="day-cell empty"></div>`;
+  const mk = `${year}-${String(month + 1).padStart(2, '0')}`;
+  const wkClasses = ['wk-teal', 'wk-orange', 'wk-cream', 'wk-orange', 'wk-teal', 'wk-cream', 'wk-cream'];
+  const wkNames = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+
+  let grid = `<div class="calendar-grid">` + wkNames.map((w, idx) =>
+    `<div class="weekday-pill ${wkClasses[idx]}">${w}</div>`).join('');
+  for (let i = 0; i < firstDay; i++) grid += `<div class="day-cell empty"></div>`;
   for (let day = 1; day <= daysInMonth; day++) {
     const dateObj = new Date(year, month, day);
     const isToday = isSameDay(dateObj, state.today);
     const badges = (state.events[formatKey(dateObj)] || []).map(e => `<span class="mini-badge">${e.icon || '•'} ${e.title}</span>`).join('');
-    html += `<div class="day-cell ${isToday ? 'is-today' : ''}" onclick="openDay(${year},${month},${day})"><div class="day-num">${day}</div><div class="day-badges">${badges}</div></div>`;
+    grid += `<div class="day-cell ${isToday ? 'is-today' : ''}" onclick="openDay(${year},${month},${day})"><div class="day-num">${day}</div><div class="day-badges">${badges}</div></div>`;
   }
-  target.innerHTML = html + `</div>`;
+  grid += `</div>`;
+
+  target.innerHTML = `
+    <div class="month-spread-wrap">
+      <div>${grid}</div>
+      <aside class="month-notes-col">
+        <h3 class="notes-script-head">Notes</h3>
+        <textarea class="dotted-notes-pad" placeholder="Monthly focus, reminders, and notes..."
+          oninput="saveMonthNotes('${mk}',this.value)">${state.monthNotes[mk] || ''}</textarea>
+      </aside>
+    </div>`;
 }
