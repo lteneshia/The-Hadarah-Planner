@@ -26,24 +26,6 @@ function getStreak(habit) {
   return streak;
 }
 
-function renderReflectionsTab(target) {
-  const key = formatKey(state.selectedDate);
-  const entry = state.reflections[key] || { mood: '🌿 Peaceful', text: '' };
-  const moods = ['🌿 Peaceful', '💛 Grateful', '✨ Energized', '😴 Tired', '🌧️ Overwhelmed', '🌸 Joyful'];
-  const moodBtns = moods.map(m =>
-    `<button class="mood-chip ${entry.mood === m ? 'selected' : ''}" onclick="setMood('${key}','${m}')">${m}</button>`
-  ).join('');
-
-  target.innerHTML = `
-    <div class="stationery-frame">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <h3 style="border:none;margin:0;padding:0;">Daily Reflection — ${state.selectedDate.toDateString()}</h3>
-        <input type="date" value="${key}" onchange="jumpRefDate(this.value)" class="clean-input" />
-      </div>
-      <div class="mood-bar">${moodBtns}</div>
-      <textarea class="lined-journal" placeholder="Pour your heart, thoughts, and reflections onto today's page..." oninput="saveReflectionText('${key}',this.value)">${entry.text}</textarea>
-    </div>`;
-}
 
 function renderHabitWidget(h, todayKey) {
   const det = (state.habitDetails[todayKey] && state.habitDetails[todayKey][h]) || {};
