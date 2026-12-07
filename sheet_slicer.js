@@ -1,5 +1,6 @@
 // List your full sticker sheet filenames inside assets/stickers/ here:
-const stickerSheetFiles = [];
+const stickerSheetFiles = ['sheet-1.png'];
+
 
 const slicedStickerCache = [];
 let sheetsLoaded = false;
