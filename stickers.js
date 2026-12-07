@@ -59,6 +59,7 @@ function initStickerDrawer() {
 
 function toggleStickerDrawer() {
   initStickerDrawer();
+  if (typeof loadAllStickerSheets === 'function') loadAllStickerSheets();
   document.getElementById('stickerDrawer').classList.toggle('open');
 }
 
