@@ -87,3 +87,64 @@ input, select {
   }
   .nav-controls button { padding: 6px 10px; font-size: 0.78rem; }
 }
+/* Fix Full-Width Lined Journal Textareas */
+.lined-journal {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 170px;
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: 1px solid var(--gold-light);
+  border-radius: 16px;
+  font-family: Georgia, Garamond, serif;
+  font-size: 0.94rem;
+  line-height: 30px;
+  color: var(--text-dark);
+  background-color: var(--cream-bg);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 29px,
+    rgba(88, 139, 145, 0.25) 30px
+  );
+  resize: vertical;
+}
+
+.lined-journal:focus {
+  outline: none;
+  border-color: var(--gold-accent);
+}
+
+/* Fix Habit Tracker Input Overflow, Wrapping Pills & Water Droplets */
+.habit-pill-card {
+  overflow: hidden;
+}
+
+.habit-widget-box input,
+.habit-widget-box select {
+  min-width: 0 !important;
+  width: 100%;
+}
+
+.pill-badge-teal,
+.pill-badge-orange,
+.pill-badge-gold {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.water-drop {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  flex-shrink: 0;
+}
+
+.del-btn {
+  min-height: 28px;
+  padding: 2px 8px;
+  flex-shrink: 0;
+}
