@@ -157,3 +157,5 @@ function toggleShop(i) { state.shopping[i].done = !state.shopping[i].done; local
 function delShop(i) { state.shopping.splice(i, 1); localStorage.setItem('hadarah_shopping', JSON.stringify(state.shopping)); render(); }
 function addBudget() { const label = document.getElementById('budLabel').value.trim(); const amount = document.getElementById('budAmt').value; const type = document.getElementById('budType').value; if (label && amount) { state.budget.push({ label, amount, type }); localStorage.setItem('hadarah_budget', JSON.stringify(state.budget)); render(); } }
 function delBudget(i) { state.budget.splice(i, 1); localStorage.setItem('hadarah_budget', JSON.stringify(state.budget)); render(); }
+render();
+
