@@ -1,0 +1,16 @@
+{
+  "name": "The Hadarah Planner",
+  "short_name": "Hadarah",
+  "description": "Daily pages for a grounded, purposeful life.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf6f0",
+  "theme_color": "#1d5b63",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231d5b63'/><circle cx='50' cy='50' r='32' fill='none' stroke='%23c59b48' stroke-width='4'/><text x='50' y='62' font-family='Georgia' font-size='40' fill='%23fffdf9' text-anchor='middle'>H</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
