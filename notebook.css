@@ -283,3 +283,29 @@
   background: var(--teal-deep);
   color: #fffdf9;
 }
+/* Parchment Outer Mat + Gold-Trimmed Ivory Sheet (Matches Reference Images) */
+.planner-canvas {
+  background-color: #f3eadb !important;
+  background-image: radial-gradient(circle at 20% 20%, rgba(197, 155, 72, 0.12), transparent 50%);
+}
+
+.page-content-layer {
+  background: var(--paper-card);
+  border: 1px solid rgba(197, 155, 72, 0.55);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 4px 20px rgba(139, 115, 75, 0.08);
+}
+
+.notebook-shell.is-closed-cover .page-content-layer {
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+.corner-floral-tl, .corner-floral-br {
+  width: 195px;
+  z-index: 6;
+}
+
