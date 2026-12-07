@@ -2,7 +2,8 @@ function exportPlannerBackup() {
   const keys = [
     'hadarah_events', 'hadarah_todos', 'hadarah_reflections',
     'hadarah_habits', 'hadarah_habit_logs', 'hadarah_shopping',
-    'hadarah_budget', 'hadarah_stickers'
+    'hadarah_budget', 'hadarah_stickers', 'hadarah_templates',
+    'hadarah_custom_cover'
   ];
   const data = {};
   keys.forEach((k) => { data[k] = localStorage.getItem(k); });
