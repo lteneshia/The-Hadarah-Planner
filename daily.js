@@ -25,8 +25,9 @@ function searchPlaces(query) {
   }
   locTimer = setTimeout(async () => {
     try {
-      const host = 'https://komoot.io';
-      const path = '/api/?limit=5&q=' + encodeURIComponent(query);
+    const host = 'https://' + 'photon.' + 'komoot.io';
+const path = '/api/?limit=5&q=' + encodeURIComponent(query);
+
       const res = await fetch(host + path);
       const data = await res.json();
       if (!data.features || !data.features.length) {
@@ -59,8 +60,9 @@ function renderDailyPage(container) {
 
   const eventsHtml = dayEvents.length
     ? dayEvents.map((ev, i) => {
-        const gHost = 'https://google.com';
-        const gPath = '/maps/search/?api=1&query=' + encodeURIComponent(ev.location || '');
+const gHost = 'https://' + 'www.' + 'google.com';
+const gPath = '/maps/search/?api=1&query=' + encodeURIComponent(ev.location || '');
+
         const mapLink = ev.location ? `<a class="map-link" href="${gHost + gPath}" target="_blank">📍 Map</a>` : '';
         const travel = ev.travel ? ` • ⏱️ ${ev.travel} travel` : '';
         return `
