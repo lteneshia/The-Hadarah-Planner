@@ -1,0 +1,111 @@
+:root {
+  --cream-bg: #faf6f0;
+  --paper-card: #fffdf9;
+  --teal-deep: #1d5b63;
+  --teal-soft: #4e8b92;
+  --orange-warm: #c96b3b;
+  --gold-accent: #c59b48;
+  --gold-light: rgba(197, 155, 72, 0.25);
+  --text-dark: #2c3539;
+  --text-muted: #6e777a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--cream-bg);
+  background-image: radial-gradient(circle at top left, rgba(78, 139, 146, 0.08), transparent 40%),
+                    radial-gradient(circle at bottom right, rgba(201, 107, 59, 0.08), transparent 40%);
+  color: var(--text-dark);
+  font-family: Georgia, serif;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.app-header {
+  max-width: 1100px;
+  margin: 0 auto 20px;
+  padding: 18px 24px;
+  background: var(--paper-card);
+  border: 1px solid var(--gold-light);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(29, 91, 99, 0.06);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand h1 {
+  color: var(--teal-deep);
+  font-size: 1.7rem;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+}
+
+.tagline {
+  color: var(--orange-warm);
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+.nav-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+button {
+  cursor: pointer;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-family: Georgia, serif;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.btn-gold {
+  background: var(--gold-accent);
+  color: #fff;
+  border: none;
+}
+
+.btn-teal {
+  background: var(--teal-deep);
+  color: #fff;
+  border: none;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--teal-deep);
+  border: 1px solid var(--teal-soft);
+}
+
+.btn-outline.active, button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-outline.active {
+  background: rgba(78, 139, 146, 0.14);
+  font-weight: bold;
+}
+
+.planner-canvas {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: var(--paper-card);
+  border: 1px solid var(--gold-light);
+  border-radius: 20px;
+  padding: 24px;
+  min-height: 72vh;
+  box-shadow: 0 8px 28px rgba(44, 53, 57, 0.05);
+  position: relative;
+}
