@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#235359" />
+  <meta name="theme-color" content="#1d5b63" />
   <title>The Hadarah Planner</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./style.css" />
@@ -14,19 +14,18 @@
   <link rel="stylesheet" href="./daily.css" />
   <link rel="stylesheet" href="./wellness.css" />
   <link rel="stylesheet" href="./stickers.css" />
-  
 </head>
 <body>
   <header class="app-header">
-    <div class="brand" onclick="openView('cover')" style="cursor:pointer;">
+    <div class="brand" onclick="openView('cover','prev')" style="cursor:pointer;">
       <h1>The Hadarah Planner</h1>
       <p class="tagline">Daily pages for a grounded, purposeful life.</p>
     </div>
     <nav class="nav-controls" aria-label="Primary Views">
       <button id="todayBtn" class="btn-gold">Today</button>
-      <button id="viewIndexBtn" class="btn-outline" onclick="openView('index')">Index</button>
+      <button id="viewIndexBtn" class="btn-outline" onclick="openView('index','next')">Index</button>
       <button id="viewMonthBtn" class="btn-outline">Month</button>
-      <button id="viewWeekBtn" class="btn-outline" onclick="openView('week')">Week</button>
+      <button id="viewWeekBtn" class="btn-outline" onclick="openView('week','next')">Week</button>
       <button id="viewDayBtn" class="btn-outline">Day</button>
       <button id="stickerDrawerBtn" class="btn-teal">🌸 Stickers</button>
     </nav>
@@ -35,7 +34,6 @@
   <main id="appContainer" class="planner-canvas"></main>
 
   <script src="./app.js"></script>
-  <script src="./pages.js"></script>
   <script src="./pages.js"></script>
   <script src="./daily.js"></script>
   <script src="./wellness.js"></script>
