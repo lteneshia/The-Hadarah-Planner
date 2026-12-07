@@ -76,22 +76,3 @@ function addGratitude() {
 }
 function delGratitude(i) { state.gratitudeLog.splice(i, 1); localStorage.setItem('hadarah_gratitude_log', JSON.stringify(state.gratitudeLog)); render(); }
 
-function renderNotesPage(container) {
-  const saved = state.templates['notes'] || {};
-  decoratePage(container, `
-    <div class="month-header">
-      <button class="btn-outline" onclick="openView('index','prev')">&larr; Index</button>
-      <h2 class="month-title">Freeform Notebook &amp; Brain Dump</h2>
-      <button class="btn-teal" onclick="toggleStickerDrawer()">+ Stickers</button>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:18px;">
-      <div class="stationery-frame">
-        <h3>✍️ Brain Dump &amp; Open Writing Sheet</h3>
-        <textarea class="lined-journal" style="min-height:280px;" placeholder="Let your thoughts flow freely..." oninput="saveTemplateField('notes',0,this.value)">${saved[0] || ''}</textarea>
-      </div>
-     <div class="stationery-frame">
-        <h3>📌 Ideas, Lists &amp; Things to Remember</h3>
-        <textarea class="lined-journal" style="min-height:240px;" placeholder="Jot down reminders, lists, or creative sparks..." oninput="saveTemplateField('notes',1,this.value)">${saved[1] || ''}</textarea>
-      </div>
-    </div>`);
-}
