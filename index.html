@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="daily.css" />
     <link rel="stylesheet" href="wellness.css" />
   <link rel="stylesheet" href="stickers.css" />
+    <link rel="stylesheet" href="notebook.css" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#1d5b63" />
 </head>
@@ -26,6 +27,7 @@
     </div>
     <div class="nav-controls">
       <button id="todayBtn" class="btn-gold">Today</button>
+      <button id="viewIndexBtn" class="btn-outline" onclick="openView('index')">Index</button>
       <button id="viewMonthBtn" class="btn-outline active">Month</button>
       <button id="viewDayBtn" class="btn-outline">Day</button>
       <button id="stickerDrawerBtn" class="btn-teal">Stickers</button>
@@ -40,7 +42,9 @@
   <script src="daily.js"></script>
   <script src="wellness.js"></script>
     <script src="stickers.js"></script>
-  <script src="backup.js"></script>
+   <script src="backup.js"></script>
+  <script src="index-view.js"></script>
 </body>
+
 
 </html>
