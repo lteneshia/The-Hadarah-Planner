@@ -148,3 +148,40 @@ input, select {
   padding: 2px 8px;
   flex-shrink: 0;
 }
+/* Watercolor Stationery Sheet + Pixel-Aligned Typing Lines */
+.stationery-frame {
+  background: url('./assets/journal-sheet.png') center / 100% 100% no-repeat;
+  border-radius: 20px;
+  padding: 68px 54px 72px;
+  border: 1px solid var(--gold-accent);
+  box-shadow: 0 8px 24px rgba(31, 92, 99, 0.08);
+}
+
+.lined-journal {
+  display: block !important;
+  width: 100% !important;
+  min-height: 288px;
+  padding: 0 6px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-family: Georgia, Garamond, serif;
+  font-size: 0.96rem;
+  line-height: 32px !important;
+  color: var(--text-dark);
+  background-color: transparent !important;
+  background-attachment: local !important;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(197, 155, 72, 0.45) 31px,
+    rgba(197, 155, 72, 0.45) 32px
+  ) !important;
+  resize: vertical;
+}
+
+.lined-journal:focus { outline: none; }
+
+@media (max-width: 650px) {
+  .stationery-frame { padding: 48px 26px 54px; }
+}
