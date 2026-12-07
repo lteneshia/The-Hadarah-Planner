@@ -16,7 +16,8 @@ function renderIndexPage(container) {
       <div class="w-card">
         <h3 style="cursor:pointer;" onclick="openDivider('rhythms')">II. Routines &amp; Reflections &rarr;</h3>
         <div class="todo-row"><a href="#" onclick="openTodayRoutine();return false;" style="color:var(--teal-deep);text-decoration:none;">⏰ Today's 24-Hr Daily Routine</a></div>
-        <div class="todo-row"><a href="#" onclick="jumpMonthSub('reflections');return false;" style="color:var(--teal-deep);text-decoration:none;">🌸 Daily Mood &amp; Reflections</a></div>
+        <div class="todo-row"><a href="#" onclick="openView('journal','next');return false;" style="color:var(--teal-deep);text-decoration:none;">🌸 Personal Journal &amp; Prompts</a></div>
+
         <div class="todo-row"><a href="#" onclick="openTemplate('notes');return false;" style="color:var(--teal-deep);text-decoration:none;">✍️ Freeform Notes &amp; Brain Dump</a></div>
       </div>
       <div class="w-card">
@@ -121,7 +122,6 @@ function renderMonthShell(container) {
     </div>
     <div class="sub-tabs" style="justify-content:center;">
       <button class="tab-btn ${state.monthTab === 'calendar' ? 'active' : ''}" onclick="setMonthTab('calendar')">Calendar</button>
-      <button class="tab-btn ${state.monthTab === 'reflections' ? 'active' : ''}" onclick="setMonthTab('reflections')">Daily Reflections</button>
       <button class="tab-btn ${state.monthTab === 'habits' ? 'active' : ''}" onclick="setMonthTab('habits')">Habit Tracker</button>
       <button class="tab-btn ${state.monthTab === 'lists' ? 'active' : ''}" onclick="setMonthTab('lists')">Lists &amp; Budget</button>
     </div>
@@ -130,7 +130,6 @@ function renderMonthShell(container) {
 
   const content = document.getElementById('monthTabContent');
   if (state.monthTab === 'calendar') renderCalendarGrid(content, year, month);
-  else if (state.monthTab === 'reflections') renderReflectionsTab(content, year, month);
   else if (state.monthTab === 'habits') renderHabitsTab(content);
   else if (state.monthTab === 'lists') renderListsTab(content);
 }
