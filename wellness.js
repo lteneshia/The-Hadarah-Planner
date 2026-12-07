@@ -35,7 +35,7 @@ function renderReflectionsTab(target) {
   ).join('');
 
   target.innerHTML = `
-    <div class="w-card">
+    <div class="stationery-frame">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <h3 style="border:none;margin:0;padding:0;">Daily Reflection — ${state.selectedDate.toDateString()}</h3>
         <input type="date" value="${key}" onchange="jumpRefDate(this.value)" class="clean-input" />
