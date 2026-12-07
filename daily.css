@@ -112,3 +112,37 @@
     grid-template-columns: 1fr;
   }
 }
+.loc-wrapper {
+  position: relative;
+}
+
+.loc-wrapper input {
+  width: 100%;
+}
+
+.loc-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--paper-card);
+  border: 1px solid var(--gold-accent);
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(29, 91, 99, 0.14);
+  z-index: 50;
+  max-height: 180px;
+  overflow-y: auto;
+  display: none;
+}
+
+.loc-item {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border-bottom: 1px solid var(--gold-light);
+}
+
+.loc-item:hover {
+  background: rgba(78, 139, 146, 0.12);
+  color: var(--teal-deep);
+}
