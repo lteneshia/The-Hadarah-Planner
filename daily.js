@@ -1,4 +1,5 @@
 state.todos = JSON.parse(localStorage.getItem('hadarah_todos') || '{}');
+let locTimer = null;
 
 function detectBannerStyle(title, category) {
   const t = title.toLowerCase();
@@ -14,6 +15,21 @@ function detectBannerStyle(title, category) {
   return { icon: '🌿', color: '' };
 }
 
+function searchPlaces(query) {
+  clearTimeout(locTimer);
+  if (query.trim().length < 3) return;
+  locTimer = setTimeout(async () => {
+    try {
+      const url = 'https://openstreetmap.org' + encodeURIComponent(query);
+      const res = await fetch(url);
+      const places = await res.json();
+      const list = document.getElementById('locSuggestions');
+      if (!list) return;
+      list.innerHTML = places.map(p => `<option value="${p.display_name.replace(/"/g, '&quot;')}"></option>`).join('');
+    } catch (e) {}
+  }, 400);
+}
+
 function renderDailyPage(container) {
   const key = formatKey(state.selectedDate);
   const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
@@ -22,10 +38,8 @@ function renderDailyPage(container) {
 
   const eventsHtml = dayEvents.length
     ? dayEvents.map((ev, i) => {
-        const mapLink = ev.location
-        ? `<a class="map-link" href="https://google.com{encodeURIComponent(ev.location)}" target="_blank">📍 Map</a>`
-
-          : '';
+        const mapUrl = 'https://google.com' + encodeURIComponent(ev.location || '');
+        const mapLink = ev.location ? `<a class="map-link" href="${mapUrl}" target="_blank">📍 Map</a>` : '';
         const travel = ev.travel ? ` • ⏱️ ${ev.travel} travel` : '';
         return `
           <div class="banner-item ${ev.color || ''}">
@@ -66,7 +80,8 @@ function renderDailyPage(container) {
             <option value="note">Quick Note</option>
           </select>
           <input type="text" id="evTitle" class="full-width" placeholder="Title (e.g., Dentist, Mom's Birthday, Oil Change...)" />
-          <input type="text" id="evLoc" placeholder="Location (optional)" />
+          <input type="text" id="evLoc" list="locSuggestions" oninput="searchPlaces(this.value)" placeholder="Business name or address..." autocomplete="off" />
+          <datalist id="locSuggestions"></datalist>
           <input type="text" id="evTravel" placeholder="Travel time (e.g., 20 mins)" />
           <button class="btn-teal full-width" onclick="addEvent('${key}')">+ Add to Day</button>
         </div>
