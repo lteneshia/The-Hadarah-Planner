@@ -23,7 +23,8 @@ function renderDailyPage(container) {
   const eventsHtml = dayEvents.length
     ? dayEvents.map((ev, i) => {
         const mapLink = ev.location
-          ? `<a class="map-link" href="https://google.com{encodeURIComponent(ev.location)}" target="_blank">📍 Map</a>`
+        ? `<a class="map-link" href="https://google.com{encodeURIComponent(ev.location)}" target="_blank">📍 Map</a>`
+
           : '';
         const travel = ev.travel ? ` • ⏱️ ${ev.travel} travel` : '';
         return `
