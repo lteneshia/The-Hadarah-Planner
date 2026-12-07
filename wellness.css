@@ -1,226 +1,51 @@
-.wellness-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-
-.w-card {
-  background: #fff;
-  border: 1px solid var(--gold-light);
-  border-radius: 16px;
-  padding: 16px;
-}
-
-.w-card h3 {
-  color: var(--teal-deep);
-  font-size: 1.1rem;
-  font-weight: normal;
-  border-bottom: 1px solid var(--gold-light);
-  padding-bottom: 8px;
-  margin-bottom: 12px;
-}
-
-.mood-bar {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-
-.mood-chip {
-  border: 1px solid var(--gold-light);
-  background: var(--cream-bg);
-  padding: 6px 12px;
-  border-radius: 18px;
-  font-size: 0.85rem;
-}
-
-.mood-chip.selected {
-  background: rgba(197, 155, 72, 0.25);
-  border-color: var(--gold-accent);
-  color: var(--teal-deep);
+/* Sleek Teal, Terracotta & Gold Pill Theme */
+.pill-badge-teal, .pill-badge-orange, .pill-badge-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
   font-weight: bold;
 }
+.pill-badge-teal { background: rgba(31, 92, 99, 0.12); color: var(--teal-deep); border: 1px solid rgba(31, 92, 99, 0.25); }
+.pill-badge-orange { background: rgba(201, 110, 61, 0.14); color: var(--orange-warm); border: 1px solid rgba(201, 110, 61, 0.28); }
+.pill-badge-gold { background: rgba(197, 155, 72, 0.18); color: #8c6623; border: 1px solid var(--gold-accent); }
 
-.lined-journal {
-  width: 100%;
-  min-height: 190px;
-  border: 1px solid var(--gold-light);
-  border-radius: 12px;
-  padding: 8px 14px;
-  font-family: Georgia, serif;
-  font-size: 0.95rem;
-  line-height: 30px;
-  background-color: var(--cream-bg);
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 29px,
-    rgba(78, 139, 146, 0.28) 30px
-  );
-  resize: vertical;
-}
-
-.habit-row {
+.bloom-summary-pill {
+  background: linear-gradient(135deg, #fffdf8 0%, #f7efe2 100%);
+  border: 1px solid var(--gold-accent);
+  border-radius: 999px;
+  padding: 12px 22px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 8px 4px;
-  border-bottom: 1px dashed var(--gold-light);
-  gap: 8px;
-}
-
-.streak-pill {
-  background: rgba(201, 107, 59, 0.14);
-  color: var(--orange-warm);
-  padding: 3px 10px;
-  border-radius: 12px;
-  font-size: 0.8rem;
-  font-weight: bold;
-}
-
-.jar-box {
-  text-align: center;
-  padding: 12px;
-}
-
-.jar-vessel {
-  width: 110px;
-  height: 145px;
-  margin: 10px auto;
-  border: 3px solid var(--gold-accent);
-  border-radius: 14px 14px 28px 28px;
-  background: var(--cream-bg);
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-wrap: wrap-reverse;
-  align-content: flex-start;
-  justify-content: center;
-  padding: 6px;
-  gap: 3px;
-}
-
-.jar-gem {
-  font-size: 0.95rem;
-  line-height: 1;
-}
-
-@media (max-width: 760px) {
-  .wellness-grid {
-    grid-template-columns: 1fr;
-  }
-}
-/* 24-Hour Routine Timeline */
-.hour-slot-row {
-  display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 4px;
-  border-bottom: 1px dashed var(--gold-light);
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.hour-label {
-  min-width: 74px;
-  font-size: 0.8rem;
-  font-weight: bold;
-  color: var(--teal-deep);
-}
+.bloom-tally { display: flex; align-items: center; gap: 10px; }
+.bloom-bar-track { width: 110px; height: 8px; background: rgba(197, 155, 72, 0.22); border-radius: 999px; overflow: hidden; }
+.bloom-bar-fill { height: 100%; background: linear-gradient(90deg, var(--teal-deep), var(--orange-warm)); border-radius: 999px; transition: width 0.3s ease; }
 
-.hour-input {
-  width: 100%;
-  border: none;
-  background: transparent;
-  font-family: Georgia, serif;
-  font-size: 0.88rem;
-  color: var(--text-dark);
-  padding: 4px 6px;
-}
-
-.hour-input:focus {
-  outline: none;
-  background: var(--cream-bg);
-  border-radius: 6px;
-}
-
-/* Digital Bookshelf & Gratitude Cards */
-.bookshelf-grid {
+.habits-pill-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 14px;
-  padding-bottom: 14px;
-  border-bottom: 6px solid #c59b48;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
 }
 
-.book-card, .gratitude-card {
+.habit-pill-card {
   background: var(--paper-card);
   border: 1px solid var(--gold-light);
-  border-radius: 14px;
-  padding: 14px;
-  box-shadow: 0 4px 12px rgba(29, 91, 99, 0.06);
+  border-radius: 26px;
+  padding: 12px 16px;
+  transition: all 0.2s ease;
 }
 
-.gratitude-card {
-  border-left: 4px solid var(--gold-accent);
-  background: linear-gradient(180deg, #fffdf9 0%, #faf4ea 100%);
+.habit-pill-card.is-done {
+  background: linear-gradient(135deg, rgba(31, 92, 99, 0.06), rgba(197, 155, 72, 0.08));
+  border-color: var(--teal-soft);
 }
 
-/* Vision & Inspiration Board */
-.vision-toolbar {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-
-.vision-board-canvas {
-  position: relative;
-  min-height: 540px;
-  border: 1.5px dashed var(--gold-accent);
-  border-radius: 18px;
-  background-color: var(--cream-bg);
-  background-image: radial-gradient(rgba(197, 155, 72, 0.25) 1px, transparent 1px);
-  background-size: 18px 18px;
-  overflow: hidden;
-}
-
-.vision-photo {
-  max-width: 180px;
-  border-radius: 12px;
-  border: 4px solid #fff;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
-  pointer-events: none;
-}
-
-.vision-textbox {
-  background: rgba(255, 253, 249, 0.95);
-  border: 1px solid var(--gold-accent);
-  border-radius: 12px;
-  padding: 10px 14px;
-  min-width: 150px;
-  max-width: 240px;
-  font-size: 0.9rem;
-  color: var(--teal-deep);
-}
-
-.vision-banner {
-  background: var(--teal-deep);
-  color: #fffdf9;
-  border: 1.5px solid var(--gold-accent);
-  border-radius: 20px;
-  padding: 8px 18px;
-  font-size: 0.85rem;
-  letter-spacing: 1.5px;
-}
-
-.vision-gold-frame {
-  border: 2px solid var(--gold-accent);
-  box-shadow: inset 0 0 0 4px rgba(197, 155, 72, 0.2);
-  background: rgba(255, 253, 249, 0.9);
-  border-radius: 14px;
-  padding: 18px 22px;
-  min-width: 170px;
-  text-align: center;
-  color: var(--orange-warm);
-  font-style: italic;
-}
+.habit-pill-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.habit-pill-label { display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--teal-deep); font-weight: bold; font-size: 0.92rem; }
