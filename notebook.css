@@ -1,0 +1,100 @@
+.notebook-shell {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+}
+
+.planner-canvas {
+  flex: 1;
+  margin: 0;
+  border-radius: 22px 8px 8px 22px;
+  border: 1.5px solid rgba(197, 155, 72, 0.45);
+  box-shadow: 0 12px 34px rgba(29, 91, 99, 0.08), inset 0 0 40px rgba(250, 246, 240, 0.9);
+  position: relative;
+  overflow: hidden;
+  padding: 28px 32px;
+}
+
+.corner-floral-tl, .corner-floral-br {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.corner-floral-tl {
+  top: -8px;
+  left: -8px;
+  width: 165px;
+}
+
+.corner-floral-br {
+  bottom: -8px;
+  right: -8px;
+  width: 165px;
+  transform: rotate(180deg);
+}
+
+.page-content-layer {
+  position: relative;
+  z-index: 5;
+}
+
+.binder-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 18px;
+  z-index: 10;
+}
+
+.binder-tab {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  padding: 10px 7px;
+  border-radius: 0 12px 12px 0;
+  border: 1px solid rgba(197, 155, 72, 0.4);
+  border-left: none;
+  font-family: Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  color: var(--teal-deep);
+  background: rgba(255, 253, 249, 0.88);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 3px 2px 8px rgba(29, 91, 99, 0.06);
+}
+
+.binder-tab:nth-child(3n+1) { background: rgba(78, 139, 146, 0.14); }
+.binder-tab:nth-child(3n+2) { background: rgba(201, 107, 59, 0.14); }
+.binder-tab:nth-child(3n)   { background: rgba(197, 155, 72, 0.18); }
+
+.binder-tab:hover, .binder-tab.active {
+  padding-right: 12px;
+  font-weight: bold;
+  color: #fff;
+  background: var(--teal-deep);
+}
+
+.binder-tab.tab-gold.active {
+  background: var(--gold-accent);
+}
+
+@media (max-width: 760px) {
+  .notebook-shell { flex-direction: column; }
+  .planner-canvas { border-radius: 18px; padding: 18px; }
+  .binder-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-top: 10px;
+  }
+  .binder-tab {
+    writing-mode: horizontal-tb;
+    border-radius: 12px;
+    border-left: 1px solid rgba(197, 155, 72, 0.4);
+    padding: 6px 10px;
+  }
+}
