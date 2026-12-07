@@ -87,11 +87,15 @@ const gPath = '/maps/search/?api=1&query=' + encodeURIComponent(ev.location || '
   `).join('');
 
   container.innerHTML = `
-    <div class="month-header">
+     <div class="month-header">
       <button class="btn-outline" onclick="changeDay(-1)">&larr; Prev Day</button>
-      <h2 class="month-title">${state.selectedDate.toLocaleDateString('en-US', options)}</h2>
+      <div style="text-align:center;">
+        <h2 class="month-title">${state.selectedDate.toLocaleDateString('en-US', options)}</h2>
+        <button class="btn-outline" style="margin-top:6px;padding:4px 12px;min-height:30px;font-size:0.8rem;" onclick="openTemplate('rhythm')">⏰ Open 24-Hr Routine (12AM–11:59PM)</button>
+      </div>
       <button class="btn-outline" onclick="changeDay(1)">Next Day &rarr;</button>
     </div>
+
     <div class="daily-layout">
       <div class="daily-card">
         <h3>Hourly Schedule &amp; Smart Banners</h3>
