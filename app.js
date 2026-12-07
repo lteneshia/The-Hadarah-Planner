@@ -25,17 +25,20 @@ function isSameDay(a, b) {
          a.getDate() === b.getDate();
 }
 
+
 function render() {
   const container = document.getElementById('appContainer');
   document.getElementById('viewMonthBtn').classList.toggle('active', state.currentView === 'month');
   document.getElementById('viewDayBtn').classList.toggle('active', state.currentView === 'day');
+  if (typeof renderBinderTabs === 'function') renderBinderTabs();
 
-  if (state.currentView === 'month') {
-    renderMonthShell(container);
-  } else {
-    renderDailyPage(container);
-  }
+  if (state.currentView === 'index') renderIndexPage(container);
+  else if (state.currentView === 'year') renderYearPage(container);
+  else if (state.currentView === 'template') renderTemplatePage(container);
+  else if (state.currentView === 'month') renderMonthShell(container);
+  else renderDailyPage(container);
 }
+
 
 function renderMonthShell(container) {
   const year = state.viewDate.getFullYear();
