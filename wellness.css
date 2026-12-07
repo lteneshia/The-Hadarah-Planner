@@ -1,0 +1,113 @@
+.wellness-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.w-card {
+  background: #fff;
+  border: 1px solid var(--gold-light);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.w-card h3 {
+  color: var(--teal-deep);
+  font-size: 1.1rem;
+  font-weight: normal;
+  border-bottom: 1px solid var(--gold-light);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.mood-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.mood-chip {
+  border: 1px solid var(--gold-light);
+  background: var(--cream-bg);
+  padding: 6px 12px;
+  border-radius: 18px;
+  font-size: 0.85rem;
+}
+
+.mood-chip.selected {
+  background: rgba(197, 155, 72, 0.25);
+  border-color: var(--gold-accent);
+  color: var(--teal-deep);
+  font-weight: bold;
+}
+
+.lined-journal {
+  width: 100%;
+  min-height: 190px;
+  border: 1px solid var(--gold-light);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 30px;
+  background-color: var(--cream-bg);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 29px,
+    rgba(78, 139, 146, 0.28) 30px
+  );
+  resize: vertical;
+}
+
+.habit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px;
+  border-bottom: 1px dashed var(--gold-light);
+  gap: 8px;
+}
+
+.streak-pill {
+  background: rgba(201, 107, 59, 0.14);
+  color: var(--orange-warm);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.jar-box {
+  text-align: center;
+  padding: 12px;
+}
+
+.jar-vessel {
+  width: 110px;
+  height: 145px;
+  margin: 10px auto;
+  border: 3px solid var(--gold-accent);
+  border-radius: 14px 14px 28px 28px;
+  background: var(--cream-bg);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+  justify-content: center;
+  padding: 6px;
+  gap: 3px;
+}
+
+.jar-gem {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+@media (max-width: 760px) {
+  .wellness-grid {
+    grid-template-columns: 1fr;
+  }
+}
