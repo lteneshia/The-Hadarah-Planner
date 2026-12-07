@@ -16,13 +16,18 @@ const svgStickers = [
 ];
 
 function getPageStickerKey() {
+  if (state.currentView === 'cover') return 'page-cover';
   if (state.currentView === 'day') return 'day-' + formatKey(state.selectedDate);
+  if (state.currentView === 'week') {
+    const start = new Date(state.selectedDate);
+    start.setDate(start.getDate() - start.getDay());
+    return 'week-' + formatKey(start);
+  }
   if (state.currentView === 'index') return 'page-index';
   if (state.currentView === 'year') return 'page-year-' + state.viewDate.getFullYear();
   if (state.currentView === 'template') return 'tpl-' + (state.activeTemplate || 'notes');
   return 'month-' + state.viewDate.getFullYear() + '-' + state.viewDate.getMonth() + '-' + state.monthTab;
 }
-
 
 function initStickerDrawer() {
   if (document.getElementById('stickerDrawer')) return;
@@ -43,7 +48,7 @@ function initStickerDrawer() {
       <h3>Scrapbook Stickers</h3>
       <button class="btn-outline" onclick="toggleStickerDrawer()">Close</button>
     </div>
-    <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">Tap a sticker to place it on this page, then drag, resize, rotate, or lock it!</p>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">Tap a sticker to place it on this page. Tap any placed sticker to resize, rotate, lock, or delete it.</p>
     <div class="sticker-grid">${svgThumbs}${imgThumbs}</div>
   `;
   document.body.appendChild(drawer);
@@ -76,7 +81,9 @@ function saveStickers() {
 
 function renderPlacedStickers() {
   const canvas = document.getElementById('appContainer');
+  if (!canvas) return;
   canvas.querySelectorAll('.placed-sticker').forEach(el => el.remove());
+
   const pk = getPageStickerKey();
   const list = state.stickers[pk] || [];
 
@@ -85,6 +92,7 @@ function renderPlacedStickers() {
     el.className = 'placed-sticker' + (st.locked ? ' locked' : '');
     el.style.left = st.x + 'px';
     el.style.top = st.y + 'px';
+
     const art = st.type === 'svg'
       ? svgStickers[st.idx].svg
       : `<img src="${st.src}" style="width:90px;pointer-events:none;" />`;
@@ -101,8 +109,11 @@ function renderPlacedStickers() {
     `;
 
     el.onpointerdown = (e) => {
-      if (st.locked || e.target.classList.contains('st-btn')) return;
+      if (e.target.classList.contains('st-btn')) return;
+      canvas.querySelectorAll('.placed-sticker').forEach(s => s.classList.remove('active'));
       el.classList.add('active');
+      if (st.locked) return;
+
       const startX = e.clientX - st.x;
       const startY = e.clientY - st.y;
       el.setPointerCapture(e.pointerId);
@@ -117,6 +128,7 @@ function renderPlacedStickers() {
         saveStickers();
       };
     };
+
     canvas.appendChild(el);
   });
 }
@@ -138,10 +150,5 @@ function delSticker(i) {
   renderPlacedStickers();
 }
 
-document.getElementById('stickerDrawerBtn').onclick = toggleStickerDrawer;
-const origRender = render;
-render = function () {
-  origRender();
-  renderPlacedStickers();
-};
-renderPlacedStickers();
+const stickerBtn = document.getElementById('stickerDrawerBtn');
+if (stickerBtn) stickerBtn.onclick = toggleStickerDrawer;
