@@ -15,7 +15,8 @@ const months = [
   'July', 'August', 'September', 'October', 'November', 'December'
 ];
 
-const floralCornerSvg = `
+const floralCornerSvg = `<img src="./assets/floral-tl.png" alt="" style="width:100%;height:auto;display:block;" />`;
+ `
 <svg viewBox="0 0 220 220" fill="none" xmlns="http://w3.org">
   <circle cx="52" cy="54" r="36" fill="#4e8b92" opacity="0.24"/>
   <circle cx="88" cy="36" r="28" fill="#1d5b63" opacity="0.18"/>
