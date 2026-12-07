@@ -17,21 +17,38 @@ function detectBannerStyle(title, category) {
 
 function searchPlaces(query) {
   clearTimeout(locTimer);
-  if (query.trim().length < 3) return;
+  const box = document.getElementById('locDropdown');
+  if (!box) return;
+  if (query.trim().length < 3) {
+    box.style.display = 'none';
+    return;
+  }
   locTimer = setTimeout(async () => {
     try {
-      const api = 'https://komoot.io' + encodeURIComponent(query);
-      const res = await fetch(api);
+      const host = 'https://komoot.io';
+      const path = '/api/?limit=5&q=' + encodeURIComponent(query);
+      const res = await fetch(host + path);
       const data = await res.json();
-      const list = document.getElementById('locSuggestions');
-      if (!list || !data.features) return;
-      list.innerHTML = data.features.map(f => {
+      if (!data.features || !data.features.length) {
+        box.style.display = 'none';
+        return;
+      }
+      box.innerHTML = data.features.map(f => {
         const p = f.properties;
         const label = [p.name, p.street, p.city, p.state].filter(Boolean).join(', ');
-        return `<option value="${label.replace(/"/g, '&quot;')}"></option>`;
+        const safe = label.replace(/'/g, "\\'");
+        return `<div class="loc-item" onclick="pickPlace('${safe}')">📍 ${label}</div>`;
       }).join('');
-    } catch (e) {}
+      box.style.display = 'block';
+    } catch (e) {
+      box.style.display = 'none';
+    }
   }, 350);
+}
+
+function pickPlace(val) {
+  document.getElementById('evLoc').value = val;
+  document.getElementById('locDropdown').style.display = 'none';
 }
 
 function renderDailyPage(container) {
@@ -42,8 +59,9 @@ function renderDailyPage(container) {
 
   const eventsHtml = dayEvents.length
     ? dayEvents.map((ev, i) => {
-        const mapsBase = 'https://google.com';
-        const mapLink = ev.location ? `<a class="map-link" href="${mapsBase + encodeURIComponent(ev.location)}" target="_blank">📍 Map</a>` : '';
+        const gHost = 'https://google.com';
+        const gPath = '/maps/search/?api=1&query=' + encodeURIComponent(ev.location || '');
+        const mapLink = ev.location ? `<a class="map-link" href="${gHost + gPath}" target="_blank">📍 Map</a>` : '';
         const travel = ev.travel ? ` • ⏱️ ${ev.travel} travel` : '';
         return `
           <div class="banner-item ${ev.color || ''}">
@@ -84,8 +102,10 @@ function renderDailyPage(container) {
             <option value="note">Quick Note</option>
           </select>
           <input type="text" id="evTitle" class="full-width" placeholder="Title (e.g., Dentist, Mom's Birthday, Oil Change...)" />
-          <input type="text" id="evLoc" list="locSuggestions" oninput="searchPlaces(this.value)" placeholder="Business name or address..." autocomplete="off" />
-          <datalist id="locSuggestions"></datalist>
+          <div class="loc-wrapper">
+            <input type="text" id="evLoc" oninput="searchPlaces(this.value)" placeholder="Business name or address..." autocomplete="off" />
+            <div id="locDropdown" class="loc-dropdown"></div>
+          </div>
           <input type="text" id="evTravel" placeholder="Travel time (e.g., 20 mins)" />
           <button class="btn-teal full-width" onclick="addEvent('${key}')">+ Add to Day</button>
         </div>
