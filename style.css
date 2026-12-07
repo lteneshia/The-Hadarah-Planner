@@ -149,13 +149,48 @@ input, select {
   flex-shrink: 0;
 }
 /* Watercolor Stationery Sheet + Pixel-Aligned Typing Lines */
+/* Un-Stretched Watercolor Stationery Frame + Clear Inner Writing Sheet */
 .stationery-frame {
-  background: url('./assets/journal-sheet.png') center / 100% 100% no-repeat;
-  border-radius: 20px;
-  padding: 68px 54px 72px;
-  border: 1px solid var(--gold-accent);
+  position: relative;
+  background-color: #f3eadb;
+  background-image: radial-gradient(circle at 20% 20%, rgba(197, 155, 72, 0.14), transparent 55%);
+  border: 1.5px solid var(--gold-accent);
+  border-radius: 22px;
+  padding: 26px;
   box-shadow: 0 8px 24px rgba(31, 92, 99, 0.08);
+  overflow: hidden;
 }
+
+.stationery-frame::before,
+.stationery-frame::after {
+  content: "";
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  background: url('./assets/floral-tl.png') top left / contain no-repeat;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.stationery-frame::before { top: -6px; left: -6px; }
+.stationery-frame::after { bottom: -6px; right: -6px; transform: rotate(180deg); }
+
+.stationery-inner {
+  position: relative;
+  z-index: 2;
+  background: var(--paper-card);
+  border: 1px solid rgba(197, 155, 72, 0.55);
+  border-radius: 16px;
+  padding: 28px 34px 36px;
+}
+
+@media (max-width: 650px) {
+  .stationery-frame { padding: 14px; }
+  .stationery-frame::before, .stationery-frame::after { width: 150px; height: 150px; }
+  .stationery-inner { padding: 22px 18px 28px; }
+}
+
 
 .lined-journal {
   display: block !important;
