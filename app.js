@@ -73,6 +73,7 @@ function renderBinderTabs() {
   let html = `
     <button class="binder-tab tab-gold ${state.currentView === 'index' ? 'active' : ''}" onclick="openView('index', 'prev')">INDEX</button>
     <button class="binder-tab tab-gold ${state.currentView === 'year' ? 'active' : ''}" onclick="openView('year', 'next')">YEAR</button>
+    <button class="binder-tab tab-gold ${state.currentView === 'divider' ? 'active' : ''}" onclick="openDivider('yearly','next')">SECTIONS</button>
   `;
   shortMonths.forEach((m, idx) => {
     const isAct = (state.currentView === 'month' || state.currentView === 'week' || state.currentView === 'day') && activeMonth === idx;
@@ -104,6 +105,7 @@ function render() {
   if (state.currentView === 'cover') renderCoverPage(container);
   else if (state.currentView === 'index') renderIndexPage(container);
   else if (state.currentView === 'year') renderYearPage(container);
+  else if (state.currentView === 'divider' && typeof renderDividerPage === 'function') renderDividerPage(container);  
   else if (state.currentView === 'template') renderTemplatePage(container);
   else if (state.currentView === 'week') renderWeekPage(container);
   else if (state.currentView === 'month') renderMonthShell(container);
