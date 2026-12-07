@@ -40,20 +40,26 @@ function renderJournalPage(container) {
       </div>
     </div>
 
-    <div class="stationery-frame" style="max-width:760px;margin:0 auto 18px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-        <span class="pill-badge-teal">✨ GUIDED PROMPT</span>
-        <button class="btn-outline" style="padding:4px 12px;min-height:30px;font-size:0.78rem;" onclick="cycleJournalPrompt()">↻ New Prompt</button>
+    <div class="stationery-frame" style="max-width:780px;margin:0 auto 20px;">
+      <div class="stationery-inner">
+        <div style="text-align:center;max-width:520px;margin:0 auto 14px;">
+          <span class="pill-badge-teal">✨ GUIDED PROMPT</span>
+          <p style="color:var(--teal-deep);font-style:italic;margin:10px 0;font-size:1.02rem;line-height:1.45;">“${promptText}”</p>
+          <button class="btn-outline" style="padding:4px 14px;min-height:30px;font-size:0.78rem;" onclick="cycleJournalPrompt()">↻ New Prompt</button>
+        </div>
+        <textarea class="lined-journal" style="min-height:224px;" placeholder="Write your response on the lines..."
+          oninput="saveJournalEntry('${key}','prompt',this.value)">${entry.prompt}</textarea>
       </div>
-      <p style="color:var(--teal-deep);font-style:italic;margin-bottom:10px;font-size:0.95rem;">“${promptText}”</p>
-      <textarea class="lined-journal" style="min-height:224px;" placeholder="Write your response on the lines..."
-        oninput="saveJournalEntry('${key}','prompt',this.value)">${entry.prompt}</textarea>
     </div>
 
-    <div class="stationery-frame" style="max-width:760px;margin:0 auto;">
-      <span class="pill-badge-gold" style="margin-bottom:10px;">✍️ FREE WRITE &amp; REFLECTION</span>
-      <textarea class="lined-journal" style="min-height:320px;" placeholder="Pour your thoughts freely onto today's page..."
-        oninput="saveJournalEntry('${key}','free',this.value)">${entry.free}</textarea>
+    <div class="stationery-frame" style="max-width:780px;margin:0 auto;">
+      <div class="stationery-inner">
+        <div style="text-align:center;margin-bottom:12px;">
+          <span class="pill-badge-gold">✍️ FREE WRITE &amp; REFLECTION</span>
+        </div>
+        <textarea class="lined-journal" style="min-height:320px;" placeholder="Pour your thoughts freely onto today's page..."
+          oninput="saveJournalEntry('${key}','free',this.value)">${entry.free}</textarea>
+      </div>
     </div>
   `, false);
 }
