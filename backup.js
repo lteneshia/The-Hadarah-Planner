@@ -1,10 +1,14 @@
 function exportPlannerBackup() {
-  const keys = [
+   const keys = [
     'hadarah_events', 'hadarah_todos', 'hadarah_reflections',
-    'hadarah_habits', 'hadarah_habit_logs', 'hadarah_shopping',
-    'hadarah_budget', 'hadarah_stickers', 'hadarah_templates',
-    'hadarah_custom_cover'
+    'hadarah_habits', 'hadarah_habit_logs', 'hadarah_habit_details',
+    'hadarah_shopping', 'hadarah_budget', 'hadarah_stickers',
+    'hadarah_templates', 'hadarah_custom_cover', 'hadarah_birthdays',
+    'hadarah_travel', 'hadarah_meals', 'hadarah_cleaning',
+    'hadarah_day_routines', 'hadarah_selfcare_slots', 'hadarah_bookshelf',
+    'hadarah_monthly_goals', 'hadarah_gratitude_log', 'hadarah_vision_items'
   ];
+
   const data = {};
   keys.forEach((k) => { data[k] = localStorage.getItem(k); });
 
