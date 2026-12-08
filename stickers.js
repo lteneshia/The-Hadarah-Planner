@@ -97,56 +97,82 @@ function renderPlacedStickers() {
     el.className = 'placed-sticker' + (st.locked ? ' locked' : '');
     el.style.left = st.x + 'px';
     el.style.top = st.y + 'px';
+    el.style.width = Math.round(95 * st.scale) + 'px';
+    el.style.transform = `rotate(${st.rot}deg)`;
 
-    const art = st.type === 'svg'
-      ? svgStickers[st.idx].svg
-      : `<img src="${st.src}" style="width:90px;pointer-events:none;" />`;
-
+    const art = st.type === 'svg' ? svgStickers[st.idx].svg : `<img src="${st.src}" />`;
     el.innerHTML = `
       <div class="sticker-tools">
-        <button class="st-btn" onclick="modSticker(${i}, 'scale', 0.15)">+</button>
-        <button class="st-btn" onclick="modSticker(${i}, 'scale', -0.15)">−</button>
-        <button class="st-btn" onclick="modSticker(${i}, 'rot', 15)">↻</button>
-        <button class="st-btn" onclick="modSticker(${i}, 'lock', 0)">${st.locked ? '🔒' : '🔓'}</button>
+        <button class="st-btn" onclick="toggleLockSticker(${i})">${st.locked ? '🔒' : '🔓'}</button>
         <button class="st-btn" onclick="delSticker(${i})">✕</button>
       </div>
-      <div style="transform: scale(${st.scale}) rotate(${st.rot}deg); transform-origin: center;">${art}</div>
+      <div class="st-rotate-handle" title="Drag to rotate">↻</div>
+      <div class="sticker-body">${art}</div>
+      <div class="st-resize-handle" title="Drag corner to resize">⤡</div>
     `;
 
+    const getCenter = () => {
+      const r = el.getBoundingClientRect();
+      return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+    };
+
+    const rotBtn = el.querySelector('.st-rotate-handle');
+    rotBtn.onpointerdown = (e) => {
+      e.stopPropagation();
+      const { cx, cy } = getCenter();
+      const startAng = Math.atan2(e.clientY - cy, e.clientX - cx) * (180 / Math.PI);
+      const baseRot = st.rot;
+      rotBtn.setPointerCapture(e.pointerId);
+      rotBtn.onpointermove = (ev) => {
+        const curAng = Math.atan2(ev.clientY - cy, ev.clientX - cx) * (180 / Math.PI);
+        st.rot = Math.round(baseRot + (curAng - startAng));
+        el.style.transform = `rotate(${st.rot}deg)`;
+      };
+      rotBtn.onpointerup = () => { rotBtn.onpointermove = null; saveStickers(); };
+    };
+
+    const resBtn = el.querySelector('.st-resize-handle');
+    resBtn.onpointerdown = (e) => {
+      e.stopPropagation();
+      const { cx, cy } = getCenter();
+      const startDist = Math.max(12, Math.hypot(e.clientX - cx, e.clientY - cy));
+      const baseScale = st.scale;
+      resBtn.setPointerCapture(e.pointerId);
+      resBtn.onpointermove = (ev) => {
+        const curDist = Math.hypot(ev.clientX - cx, ev.clientY - cy);
+        st.scale = Math.max(0.3, Math.min(5.0, baseScale * (curDist / startDist)));
+        el.style.width = Math.round(95 * st.scale) + 'px';
+      };
+      resBtn.onpointerup = () => { resBtn.onpointermove = null; saveStickers(); };
+    };
+
     el.onpointerdown = (e) => {
-      if (e.target.classList.contains('st-btn')) return;
+      if (e.target.closest('.st-btn, .st-rotate-handle, .st-resize-handle')) return;
       canvas.querySelectorAll('.placed-sticker').forEach(s => s.classList.remove('active'));
       el.classList.add('active');
       if (st.locked) return;
-
-      const startX = e.clientX - st.x;
-      const startY = e.clientY - st.y;
+      const sx = e.clientX - st.x, sy = e.clientY - st.y;
       el.setPointerCapture(e.pointerId);
       el.onpointermove = (ev) => {
-        st.x = Math.max(0, ev.clientX - startX);
-        st.y = Math.max(0, ev.clientY - startY);
+        st.x = Math.max(0, ev.clientX - sx);
+        st.y = Math.max(0, ev.clientY - sy);
         el.style.left = st.x + 'px';
         el.style.top = st.y + 'px';
       };
-      el.onpointerup = () => {
-        el.onpointermove = null;
-        saveStickers();
-      };
+      el.onpointerup = () => { el.onpointermove = null; saveStickers(); };
     };
 
     canvas.appendChild(el);
   });
 }
 
-function modSticker(i, prop, delta) {
+function toggleLockSticker(i) {
   const pk = getPageStickerKey();
-  const st = state.stickers[pk][i];
-  if (prop === 'scale') st.scale = Math.max(0.4, Math.min(2.5, st.scale + delta));
-  if (prop === 'rot') st.rot = (st.rot + delta) % 360;
-  if (prop === 'lock') st.locked = !st.locked;
+  state.stickers[pk][i].locked = !state.stickers[pk][i].locked;
   saveStickers();
   renderPlacedStickers();
 }
+
 
 function delSticker(i) {
   const pk = getPageStickerKey();
