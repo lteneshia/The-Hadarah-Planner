@@ -31,60 +31,117 @@ function getPageStickerKey() {
   return 'month-' + state.viewDate.getFullYear() + '-' + state.viewDate.getMonth() + '-' + state.monthTab;
 }
 
+state.favStickers = JSON.parse(localStorage.getItem('hadarah_fav_stickers') || '[]');
+
 function initStickerDrawer() {
   if (document.getElementById('stickerDrawer')) return;
   const drawer = document.createElement('aside');
   drawer.id = 'stickerDrawer';
   drawer.className = 'sticker-drawer';
-
-  const svgThumbs = svgStickers.map((s, idx) =>
-    `<div class="sticker-thumb" onclick="addSvgSticker(${idx})">${s.svg}</div>`
-  ).join('');
-
-  const imgThumbs = customStickerFiles.map(file =>
-    `<div class="sticker-thumb" onclick="addImgSticker('assets/stickers/${file}')"><img src="assets/stickers/${file}" style="max-width:56px;max-height:56px;" /></div>`
-  ).join('');
-
   drawer.innerHTML = `
     <div class="drawer-head">
       <h3>Scrapbook Stickers</h3>
       <button class="btn-outline" onclick="toggleStickerDrawer()">Close</button>
     </div>
-    <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">Tap a sticker to place it on this page. Tap any placed sticker to resize, rotate, lock, or delete it.</p>
-       <button class="btn-outline" style="width:100%;margin-bottom:10px;font-size:0.8rem;" onclick="clearPageStickers()">🧹 Clear Stickers on This Page</button>
- <div class="sticker-grid">${svgThumbs}${imgThumbs}</div>
+    <div id="stickerPackTabs" style="display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;"></div>
+    <div id="stickerFilterBar" style="display:none;gap:4px;flex-wrap:wrap;margin-bottom:8px;"></div>
+    <button class="btn-outline" style="width:100%;margin-bottom:8px;font-size:0.78rem;padding:4px 10px;min-height:30px;" onclick="clearPageStickers()">🧹 Clear Stickers on Page</button>
+    <div id="stickerGridBody" class="sticker-grid"></div>
   `;
   document.body.appendChild(drawer);
 }
 
 function toggleStickerDrawer() {
   initStickerDrawer();
-  if (typeof loadAllStickerSheets === 'function') loadAllStickerSheets();
-  document.getElementById('stickerDrawer').classList.toggle('open');
+  const drawer = document.getElementById('stickerDrawer');
+  drawer.classList.toggle('open');
+  if (drawer.classList.contains('open')) renderStickerDrawerContents();
 }
 
+function setStickerPack(pack) { activeStickerPack = pack; renderStickerDrawerContents(); }
+function setStickerFilter(f) { activeStickerFilter = f; renderStickerDrawerContents(); }
+
+function toggleFavSticker(id, e) {
+  e.stopPropagation();
+  const idx = state.favStickers.indexOf(id);
+  if (idx > -1) state.favStickers.splice(idx, 1);
+  else state.favStickers.push(id);
+  localStorage.setItem('hadarah_fav_stickers', JSON.stringify(state.favStickers));
+  renderStickerDrawerContents();
+}
+
+async function renderStickerDrawerContents() {
+  const tabsEl = document.getElementById('stickerPackTabs');
+  const filterEl = document.getElementById('stickerFilterBar');
+  const gridEl = document.getElementById('stickerGridBody');
+  if (!tabsEl || !gridEl) return;
+
+  const sheets = typeof stickerSheetFiles !== 'undefined' ? stickerSheetFiles : [];
+  let tabsHtml = `<button class="tab-btn ${activeStickerPack === 'builtin' ? 'active' : ''}" style="padding:4px 10px;font-size:0.76rem;" onclick="setStickerPack('builtin')">Built-in</button>`;
+  tabsHtml += `<button class="tab-btn ${activeStickerPack === 'favs' ? 'active' : ''}" style="padding:4px 10px;font-size:0.76rem;" onclick="setStickerPack('favs')">⭐ Favs</button>`;
+  sheets.forEach((f, idx) => {
+    tabsHtml += `<button class="tab-btn ${activeStickerPack === f ? 'active' : ''}" style="padding:4px 10px;font-size:0.76rem;" onclick="setStickerPack('${f}')">Pack ${idx + 1}</button>`;
+  });
+  tabsEl.innerHTML = tabsHtml;
+
+  const showFilters = activeStickerPack !== 'builtin' && activeStickerPack !== 'favs';
+  filterEl.style.display = showFilters ? 'flex' : 'none';
+  if (showFilters) {
+    const filters = [['all', 'All'], ['teal', 'Teal'], ['orange', 'Terracotta'], ['gold', 'Gold'], ['banner', 'Banners']];
+    filterEl.innerHTML = filters.map(([k, lbl]) =>
+      `<button class="mood-chip ${activeStickerFilter === k ? 'selected' : ''}" style="padding:3px 9px;font-size:0.72rem;min-height:26px;" onclick="setStickerFilter('${k}')">${lbl}</button>`
+    ).join('');
+  }
+
+  if (activeStickerPack === 'builtin') {
+    gridEl.innerHTML = svgStickers.map((s, idx) => `<div class="sticker-thumb" onclick="addSvgSticker(${idx})">${s.svg}</div>`).join('');
+    return;
+  }
+
+  gridEl.innerHTML = `<p class="mini-note" style="grid-column:1/-1;text-align:center;padding:18px;">Slicing stickers...</p>`;
+  let items = [];
+  if (activeStickerPack === 'favs') {
+    for (const f of sheets) {
+      if (state.favStickers.some(id => id.startsWith(f + '#'))) {
+        const sliced = await sliceStickerSheet(f);
+        items.push(...sliced.filter(it => state.favStickers.includes(it.id)));
+      }
+    }
+  } else {
+    items = await sliceStickerSheet(activeStickerPack);
+    if (activeStickerFilter !== 'all') {
+      items = items.filter(it => activeStickerFilter === 'banner' ? it.shape === 'banner' : it.color === activeStickerFilter);
+    }
+  }
+
+  gridEl.innerHTML = items.length ? items.map(it => {
+    const isFav = state.favStickers.includes(it.id);
+    const boxJson = JSON.stringify(it.box).replace(/"/g, '&quot;');
+    return `<div class="sticker-thumb" style="position:relative;" onclick="addSheetSticker('${it.file}',${boxJson})">
+      <button onclick="toggleFavSticker('${it.id}',event)" style="position:absolute;top:2px;right:4px;background:none;border:none;padding:0;min-height:auto;font-size:0.8rem;">${isFav ? '⭐' : '☆'}</button>
+      <img src="${it.uri}" style="max-width:56px;max-height:56px;" />
+    </div>`;
+  }).join('') : `<p class="mini-note" style="grid-column:1/-1;text-align:center;padding:18px;">No stickers match this filter yet.</p>`;
+}
 
 function addSvgSticker(idx) {
   const pk = getPageStickerKey();
   if (!state.stickers[pk]) state.stickers[pk] = [];
   state.stickers[pk].push({ type: 'svg', idx, x: 90, y: 120, scale: 1, rot: 0, locked: false });
-  saveStickers();
-  renderPlacedStickers();
+  saveStickers(); renderPlacedStickers();
 }
 
-function addImgSticker(src) {
+function addSheetSticker(file, box) {
   const pk = getPageStickerKey();
   if (!state.stickers[pk]) state.stickers[pk] = [];
-  state.stickers[pk].push({ type: 'img', src, x: 90, y: 120, scale: 1, rot: 0, locked: false });
-  saveStickers();
-  renderPlacedStickers();
+  state.stickers[pk].push({ type: 'sheet', file, box, x: 90, y: 120, scale: 1, rot: 0, locked: false });
+  saveStickers(); renderPlacedStickers();
 }
 
-function saveStickers() {
-  localStorage.setItem('hadarah_stickers', JSON.stringify(state.stickers));
-}
+function saveStickers() { localStorage.setItem('hadarah_stickers', JSON.stringify(state.stickers)); }
 
-function renderPlacedStickers() {
+
+async function renderPlacedStickers() {
   const canvas = document.getElementById('appContainer');
   if (!canvas) return;
   canvas.querySelectorAll('.placed-sticker').forEach(el => el.remove());
@@ -92,7 +149,20 @@ function renderPlacedStickers() {
   const pk = getPageStickerKey();
   const list = state.stickers[pk] || [];
 
-  list.forEach((st, i) => {
+  for (let i = 0; i < list.length; i++) {
+    const st = list[i];
+    let art = '';
+    if (st.type === 'svg') {
+      art = svgStickers[st.idx].svg;
+    } else if (st.type === 'sheet' && typeof sliceStickerSheet === 'function') {
+      const sliced = await sliceStickerSheet(st.file);
+      const match = sliced.find(s => s.box.x === st.box.x && s.box.y === st.box.y) || sliced[0];
+      art = match ? `<img src="${match.uri}" />` : '';
+    } else if (st.src) {
+      art = `<img src="${st.src}" />`;
+    }
+    if (!art) continue;
+
     const el = document.createElement('div');
     el.className = 'placed-sticker' + (st.locked ? ' locked' : '');
     el.style.left = st.x + 'px';
@@ -100,7 +170,6 @@ function renderPlacedStickers() {
     el.style.width = Math.round(95 * st.scale) + 'px';
     el.style.transform = `rotate(${st.rot}deg)`;
 
-    const art = st.type === 'svg' ? svgStickers[st.idx].svg : `<img src="${st.src}" />`;
     el.innerHTML = `
       <div class="sticker-tools">
         <button class="st-btn" onclick="toggleLockSticker(${i})">${st.locked ? '🔒' : '🔓'}</button>
@@ -163,8 +232,9 @@ function renderPlacedStickers() {
     };
 
     canvas.appendChild(el);
-  });
+  }
 }
+
 
 function toggleLockSticker(i) {
   const pk = getPageStickerKey();
