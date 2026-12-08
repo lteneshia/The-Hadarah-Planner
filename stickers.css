@@ -65,13 +65,14 @@
   user-select: none;
   touch-action: none;
   z-index: 40;
-  padding: 4px;
-  border: 1px dashed transparent;
-  border-radius: 8px;
+  border: 1.5px dashed transparent;
+  border-radius: 10px;
+  transform-origin: center center;
 }
 
-.placed-sticker:hover, .placed-sticker.active {
+.placed-sticker.active {
   border-color: var(--gold-accent);
+  z-index: 55;
 }
 
 .placed-sticker.locked {
@@ -79,21 +80,26 @@
   border-color: transparent !important;
 }
 
+.sticker-body img, .sticker-body svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
 .sticker-tools {
   display: none;
   position: absolute;
-  top: -34px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: -36px;
+  right: 0;
   background: var(--teal-deep);
-  border-radius: 14px;
-  padding: 3px 8px;
+  border: 1px solid var(--gold-accent);
+  border-radius: 999px;
+  padding: 2px 8px;
   gap: 6px;
-  white-space: nowrap;
-  z-index: 60;
+  z-index: 65;
 }
 
-.placed-sticker:hover .sticker-tools,
 .placed-sticker.active .sticker-tools {
   display: flex;
 }
@@ -103,6 +109,42 @@
   border: none;
   color: #fff;
   font-size: 0.78rem;
-  padding: 2px 4px;
-  min-height: 26px;
+  padding: 2px 5px;
+  min-height: 24px;
+}
+
+.st-rotate-handle, .st-resize-handle {
+  display: none;
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  z-index: 65;
+}
+
+.placed-sticker.active:not(.locked) .st-rotate-handle,
+.placed-sticker.active:not(.locked) .st-resize-handle {
+  display: flex;
+}
+
+.st-rotate-handle {
+  top: -36px;
+  left: 8px;
+  background: var(--teal-deep);
+  color: #fffdf8;
+  border: 1.5px solid var(--gold-accent);
+  cursor: grab;
+}
+
+.st-resize-handle {
+  bottom: -13px;
+  right: -13px;
+  background: var(--gold-accent);
+  color: #fffdf8;
+  border: 2px solid #fffdf8;
+  cursor: nwse-resize;
 }
