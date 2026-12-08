@@ -9,8 +9,8 @@ function isPaperBg(r, g, b, a) {
 }
 
 function boxesOverlap(a, b) {
-  return a.x <= b.x + b.w + 4 && a.x + a.w + 4 >= b.x &&
-         a.y <= b.y + b.h + 4 && a.y + a.h + 4 >= b.y;
+  return a.x < b.x + b.w - 2 && a.x + a.w - 2 > b.x &&
+         a.y < b.y + b.h - 2 && a.y + a.h - 2 > b.y;
 }
 
 function mergeOverlappingBoxes(boxes) {
@@ -67,7 +67,7 @@ function sliceStickerSheet(src) {
             count++;
             if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
             if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
-            for (const [dx, dy] of [[3,0],[-3,0],[0,3],[0,-3]]) {
+            for (const [dx, dy] of [[2,0],[-2,0],[0,2],[0,-2]]) {
               const nx = cx + dx, ny = cy + dy;
               if (nx < 2 || ny < 2 || nx >= w - 2 || ny >= h - 2) continue;
               const nIdx = ny * w + nx;
@@ -77,13 +77,13 @@ function sliceStickerSheet(src) {
             }
           }
           const bw = maxX - minX, bh = maxY - minY;
-          if (count > 120 && bw > 32 && bh > 24 && bw < w * 0.75 && bh < h * 0.75) {
+          if (count > 140 && bw > 34 && bh > 26 && bw < w * 0.55 && bh < h * 0.55) {
             rawBoxes.push({ x: Math.max(0, minX - 2), y: Math.max(0, minY - 2), w: Math.min(w, maxX + 4) - Math.max(0, minX - 2), h: Math.min(h, maxY + 4) - Math.max(0, minY - 2) });
           }
         }
       }
 
-      const finalBoxes = mergeOverlappingBoxes(rawBoxes);
+      const finalBoxes = mergeOverlappingBoxes(rawBoxes).filter(b => b.w < w * 0.55 && b.h < h * 0.55);
       resolve(finalBoxes.map(b => {
         const sc = document.createElement('canvas');
         sc.width = b.w; sc.height = b.h;
